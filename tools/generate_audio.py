@@ -16,7 +16,8 @@ Utilisation (depuis le dossier du site) :
     python3 tools/generate_audio.py --force          # régénère même les fichiers existants
 
 Fonctionnement :
-  1. parcourt data/*.json et collecte tous les textes des champs « ru » et « word » ;
+  1. parcourt data/*.json et collecte tous les textes des champs « ru » et « word »
+     (plus les phrases complétées des exercices de grammaire et les nombres 21-99) ;
   2. retire l'accent tonique (U+0301), comme le fait le site (js/core/audio.js, audioKey) ;
   3. crée audio/<empreinte>.mp3 pour chaque texte (les fichiers déjà présents sont gardés) ;
   4. écrit audio/manifest.json : { "files": { "texte": "fichier.mp3" } }.
@@ -70,7 +71,32 @@ def collect_texts() -> list[str]:
     for f in sorted(DATA.glob("*/*.json")):
         walk(json.loads(f.read_text(encoding="utf-8")))
     found.update(composed_numbers())
-    return sorted(t for t in found if t)
+    found.update(grammar_texts())
+    # Les exercices à trous (« ___ брат ») ne sont jamais lus tels quels.
+    return sorted(t for t in found if t and "___" not in t)
+
+
+def has_cyrillic(text: str) -> bool:
+    return any("а" <= c.lower() <= "я" or c.lower() == "ё" for c in text)
+
+
+def has_latin(text: str) -> bool:
+    return any("a" <= c.lower() <= "z" for c in text)
+
+
+def grammar_texts() -> set[str]:
+    """Ce que la page Grammaire prononce en plus des champs « ru » :
+    phrases à trous complétées, bonnes réponses des QCM, cellules russes des tableaux."""
+    path = DATA / "grammar.json"
+    if not path.exists():
+        return set()
+    out: set[str] = set()
+    for lesson in json.loads(path.read_text(encoding="utf-8"))["lessons"]:
+        for ex in lesson.get("exercises", []):
+            out.add(audio_key(ex["ru"].replace("___", ex["answer"]) if ex.get("type") == "gap" else ex["answer"]))
+        for row in (lesson.get("table") or {}).get("rows", []):
+            out.update(audio_key(c) for c in row[1:] if has_cyrillic(c) and not has_latin(c))
+    return out
 
 
 def composed_numbers() -> set[str]:

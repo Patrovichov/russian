@@ -1,0 +1,270 @@
+{
+  "_doc": "Fiches de grammaire, dans l'ordre du parcours. Chaque fiche : id, title, emoji, summary (une phrase), explain (paragraphes courts, sans jargon), examples [{ru, fr}], table facultative {headers, rows} (cellules russes), exercises. Exercice « gap » : ru = phrase avec ___ à compléter, fr = sens, options (3 réponses en russe), answer (la bonne, présente dans options), hint (facultatif). Exercice « choose » : fr = phrase française, options = traductions russes, answer = la bonne.",
+  "lessons": [
+    {
+      "id": "etre",
+      "title": "Pas de verbe « être » au présent",
+      "emoji": "🫥",
+      "summary": "En russe, « je suis étudiant » se dit « je étudiant ».",
+      "explain": [
+        "Au présent, le verbe « être » disparaît tout simplement. On met le sujet, puis ce qu'il est.",
+        "Entre deux noms, on écrit souvent un tiret à la place de « est » : Мой брат — инжене́р.",
+        "Э́то veut dire « c'est », « ce sont » ou « voici ». Il ne change jamais."
+      ],
+      "examples": [
+        { "ru": "Я студе́нт.", "fr": "Je suis étudiant." },
+        { "ru": "Он врач.", "fr": "Il est médecin." },
+        { "ru": "Э́то Москва́.", "fr": "C'est Moscou." },
+        { "ru": "Мой брат — инжене́р.", "fr": "Mon frère est ingénieur." },
+        { "ru": "Где метро́?", "fr": "Où est le métro ?" }
+      ],
+      "exercises": [
+        { "type": "choose", "fr": "Je suis français.", "options": ["Я францу́з.", "Я есть францу́з.", "Я быть францу́з."], "answer": "Я францу́з." },
+        { "type": "choose", "fr": "C'est mon ami.", "options": ["Э́то мой друг.", "Э́то есть мой друг.", "Быть мой друг."], "answer": "Э́то мой друг." },
+        { "type": "choose", "fr": "Où est la pharmacie ?", "options": ["Где апте́ка?", "Где быть апте́ка?", "Апте́ка есть где?"], "answer": "Где апте́ка?" },
+        { "type": "choose", "fr": "Elle est étudiante.", "options": ["Она́ студе́нтка.", "Она́ есть студе́нтка.", "Она́ быть студе́нтка."], "answer": "Она́ студе́нтка." },
+        { "type": "choose", "fr": "Ma mère est professeur.", "options": ["Моя́ ма́ма — учи́тельница.", "Моя́ ма́ма есть учи́тельница.", "Моя́ ма́ма быть учи́тельница."], "answer": "Моя́ ма́ма — учи́тельница." }
+      ]
+    },
+    {
+      "id": "genres",
+      "title": "Masculin, féminin, neutre",
+      "emoji": "⚖️",
+      "summary": "La dernière lettre d'un nom donne presque toujours son genre.",
+      "explain": [
+        "Finit par une consonne ou -й → masculin : брат, дом, музе́й.",
+        "Finit par -а ou -я → féminin : ма́ма, сестра́, семья́.",
+        "Finit par -о ou -е → neutre : окно́, мо́ре.",
+        "Finit par -ь → ça dépend : день (masculin), ночь (féminin). À apprendre avec le mot.",
+        "Pièges : па́па et де́душка sont masculins (ce sont des hommes !), и́мя est neutre, ко́фе est masculin.",
+        "« Mon » s'accorde : мой (masculin), моя́ (féminin), моё (neutre)."
+      ],
+      "table": {
+        "headers": ["", "masculin", "féminin", "neutre"],
+        "rows": [
+          ["mon / ma", "мой", "моя́", "моё"],
+          ["exemple", "мой брат", "моя́ сестра́", "моё окно́"]
+        ]
+      },
+      "examples": [
+        { "ru": "мой дом", "fr": "ma maison (дом est masculin)" },
+        { "ru": "моя́ кварти́ра", "fr": "mon appartement (кварти́ра est féminin)" },
+        { "ru": "моё и́мя", "fr": "mon prénom (и́мя est neutre)" }
+      ],
+      "exercises": [
+        { "type": "gap", "ru": "___ брат", "fr": "mon frère", "options": ["мой", "моя́", "моё"], "answer": "мой" },
+        { "type": "gap", "ru": "___ сестра́", "fr": "ma sœur", "options": ["мой", "моя́", "моё"], "answer": "моя́" },
+        { "type": "gap", "ru": "___ окно́", "fr": "ma fenêtre", "options": ["мой", "моя́", "моё"], "answer": "моё" },
+        { "type": "gap", "ru": "___ па́па", "fr": "mon papa", "options": ["мой", "моя́", "моё"], "answer": "мой", "hint": "Piège : un papa est un homme !" },
+        { "type": "gap", "ru": "___ и́мя", "fr": "mon prénom", "options": ["мой", "моя́", "моё"], "answer": "моё", "hint": "Piège : и́мя est neutre." },
+        { "type": "gap", "ru": "___ го́род", "fr": "ma ville", "options": ["мой", "моя́", "моё"], "answer": "мой" }
+      ]
+    },
+    {
+      "id": "age",
+      "title": "Dire son âge",
+      "emoji": "🎂",
+      "summary": "« J'ai 20 ans » se dit « à moi 20 ans » : Мне два́дцать лет.",
+      "explain": [
+        "Pour l'âge, on dit « à moi » (мне), « à toi » (тебе́), « à vous » (вам), puis le nombre.",
+        "Le mot « an » change selon le dernier chiffre du nombre : 1 → год ; 2, 3, 4 → го́да ; 5 à 20 et 0 → лет.",
+        "Exception : 11, 12, 13, 14 prennent лет (оди́ннадцать лет).",
+        "Pour poser la question : Ско́лько вам лет? (vous) ou Ско́лько тебе́ лет? (tu)."
+      ],
+      "table": {
+        "headers": ["finit par", "mot", "exemple"],
+        "rows": [
+          ["1", "год", "два́дцать оди́н год"],
+          ["2, 3, 4", "го́да", "два́дцать два го́да"],
+          ["5-9, 0, 11-14", "лет", "два́дцать лет"]
+        ]
+      },
+      "examples": [
+        { "ru": "Мне два́дцать лет.", "fr": "J'ai vingt ans." },
+        { "ru": "Мне два́дцать оди́н год.", "fr": "J'ai vingt et un ans." },
+        { "ru": "Мне три́дцать три го́да.", "fr": "J'ai trente-trois ans." },
+        { "ru": "Ско́лько вам лет?", "fr": "Quel âge avez-vous ?" }
+      ],
+      "exercises": [
+        { "type": "gap", "ru": "Мне два́дцать ___.", "fr": "J'ai 20 ans.", "options": ["лет", "год", "го́да"], "answer": "лет" },
+        { "type": "gap", "ru": "Мне два́дцать оди́н ___.", "fr": "J'ai 21 ans.", "options": ["лет", "год", "го́да"], "answer": "год" },
+        { "type": "gap", "ru": "Мне три́дцать три ___.", "fr": "J'ai 33 ans.", "options": ["лет", "год", "го́да"], "answer": "го́да" },
+        { "type": "gap", "ru": "Мне восемна́дцать ___.", "fr": "J'ai 18 ans.", "options": ["лет", "год", "го́да"], "answer": "лет" },
+        { "type": "gap", "ru": "Ско́лько ___ лет?", "fr": "Quel âge avez-vous ?", "options": ["вам", "вы", "вас"], "answer": "вам" }
+      ]
+    },
+    {
+      "id": "avoir",
+      "title": "« J'ai » : у меня́ есть",
+      "emoji": "🎒",
+      "summary": "Pour dire « j'ai », on dit « chez moi il y a » : у меня́ есть.",
+      "explain": [
+        "Le russe n'utilise presque jamais de verbe « avoir ». Il dit : у меня́ есть брат = « chez moi, il y a un frère » = j'ai un frère.",
+        "Seule la petite forme après у change selon la personne (voir le tableau). Le mot qui suit есть ne change pas.",
+        "Pour répondre « oui, j'en ai », on dit simplement : Да, есть."
+      ],
+      "table": {
+        "headers": ["personne", "j'ai / tu as…"],
+        "rows": [
+          ["я", "у меня́ есть"],
+          ["ты", "у тебя́ есть"],
+          ["он", "у него́ есть"],
+          ["она́", "у неё есть"],
+          ["мы", "у нас есть"],
+          ["вы", "у вас есть"],
+          ["они́", "у них есть"]
+        ]
+      },
+      "examples": [
+        { "ru": "У меня́ есть брат.", "fr": "J'ai un frère." },
+        { "ru": "У тебя́ есть кот?", "fr": "Tu as un chat ?" },
+        { "ru": "У вас есть хлеб? — Да, есть.", "fr": "Vous avez du pain ? — Oui." },
+        { "ru": "У него́ есть маши́на.", "fr": "Il a une voiture.", "note": "него́ se prononce « nivo »." }
+      ],
+      "exercises": [
+        { "type": "gap", "ru": "У ___ есть брат.", "fr": "J'ai un frère.", "options": ["меня́", "я", "мне"], "answer": "меня́" },
+        { "type": "gap", "ru": "У ___ есть вопро́с?", "fr": "Vous avez une question ?", "options": ["вас", "вы", "вам"], "answer": "вас" },
+        { "type": "gap", "ru": "У ___ есть сестра́.", "fr": "Elle a une sœur.", "options": ["неё", "она́", "её"], "answer": "неё" },
+        { "type": "gap", "ru": "У вас есть хлеб? — Да, ___.", "fr": "Vous avez du pain ? — Oui.", "options": ["есть", "да", "хорошо́"], "answer": "есть" },
+        { "type": "choose", "fr": "Tu as un chat ?", "options": ["У тебя́ есть кот?", "Ты есть кот?", "У ты есть кот?"], "answer": "У тебя́ есть кот?" }
+      ]
+    },
+    {
+      "id": "negation",
+      "title": "Dire non : не et нет",
+      "emoji": "🙅",
+      "summary": "не se place juste devant le mot nié ; нет veut dire « non ».",
+      "explain": [
+        "Pour nier un verbe, on met не juste devant : Я не понима́ю (je ne comprends pas). Pas de « pas » à ajouter.",
+        "не peut aussi nier un nom : Я не врач (je ne suis pas médecin).",
+        "нет tout seul veut dire « non » : Нет, я не студе́нт.",
+        "Pour dire « je n'ai pas », retenez pour l'instant ces expressions toutes faites : У меня́ нет вре́мени (je n'ai pas le temps). Le mot change de forme après нет : on verra pourquoi plus tard."
+      ],
+      "examples": [
+        { "ru": "Я не понима́ю.", "fr": "Je ne comprends pas." },
+        { "ru": "Я не зна́ю.", "fr": "Je ne sais pas." },
+        { "ru": "Нет, я не ру́сский.", "fr": "Non, je ne suis pas russe." },
+        { "ru": "У меня́ нет вре́мени.", "fr": "Je n'ai pas le temps." }
+      ],
+      "exercises": [
+        { "type": "choose", "fr": "Je ne comprends pas.", "options": ["Я не понима́ю.", "Я понима́ю не.", "Я нет понима́ю."], "answer": "Я не понима́ю." },
+        { "type": "gap", "ru": "Я ___ зна́ю.", "fr": "Je ne sais pas.", "options": ["не", "нет", "ни"], "answer": "не" },
+        { "type": "gap", "ru": "Ты студе́нт? — ___, я врач.", "fr": "Tu es étudiant ? — Non, je suis médecin.", "options": ["Нет", "Не", "Ни"], "answer": "Нет" },
+        { "type": "gap", "ru": "Я ___ ру́сский, я францу́з.", "fr": "Je ne suis pas russe, je suis français.", "options": ["не", "нет", "ни"], "answer": "не" },
+        { "type": "choose", "fr": "Je ne parle pas russe.", "options": ["Я не говорю́ по-ру́сски.", "Я говорю́ не по-ру́сски нет.", "Нет я говорю́ по-ру́сски."], "answer": "Я не говорю́ по-ру́сски." }
+      ]
+    },
+    {
+      "id": "pluriel",
+      "title": "Le pluriel",
+      "emoji": "👥",
+      "summary": "La plupart des noms prennent -ы ou -и au pluriel.",
+      "explain": [
+        "Masculin (consonne) : on ajoute -ы → студе́нт → студе́нты.",
+        "Féminin en -а : -а devient -ы → ма́ма → ма́мы. En -я : -я devient -и → неде́ля → неде́ли.",
+        "Règle d'orthographe : après г, к, х, ж, ш, ч, щ, on n'écrit jamais ы, mais и → кни́га → кни́ги, уро́к → уро́ки.",
+        "Neutre : -о devient -а → окно́ → о́кна (l'accent bouge parfois !).",
+        "Quelques pluriels irréguliers très courants : брат → бра́тья, друг → друзья́, ребёнок → де́ти, челове́к → лю́ди."
+      ],
+      "examples": [
+        { "ru": "студе́нт → студе́нты", "fr": "étudiant → étudiants" },
+        { "ru": "кни́га → кни́ги", "fr": "livre → livres" },
+        { "ru": "окно́ → о́кна", "fr": "fenêtre → fenêtres" },
+        { "ru": "друг → друзья́", "fr": "ami → amis" }
+      ],
+      "exercises": [
+        { "type": "gap", "ru": "студе́нт → ___", "fr": "étudiant → étudiants", "options": ["студе́нты", "студе́нти", "студе́нта"], "answer": "студе́нты" },
+        { "type": "gap", "ru": "ма́ма → ___", "fr": "maman → mamans", "options": ["ма́мы", "ма́ми", "ма́мо"], "answer": "ма́мы" },
+        { "type": "gap", "ru": "кни́га → ___", "fr": "livre → livres", "options": ["кни́ги", "кни́гы", "кни́ге"], "answer": "кни́ги", "hint": "Après г : jamais ы !" },
+        { "type": "gap", "ru": "уро́к → ___", "fr": "leçon → leçons", "options": ["уро́ки", "уро́кы", "уро́ка"], "answer": "уро́ки" },
+        { "type": "gap", "ru": "брат → ___", "fr": "frère → frères", "options": ["бра́тья", "бра́ты", "бра́ти"], "answer": "бра́тья", "hint": "Pluriel irrégulier." }
+      ]
+    },
+    {
+      "id": "present",
+      "title": "Les verbes au présent",
+      "emoji": "🔁",
+      "summary": "Deux grandes familles de verbes, avec des terminaisons régulières.",
+      "explain": [
+        "Famille 1 (beaucoup de verbes en -ать) : on garde чита-, puis on ajoute -ю, -ешь, -ет, -ем, -ете, -ют.",
+        "Famille 2 (beaucoup de verbes en -ить) : on garde говор-, puis -ю, -ишь, -ит, -им, -ите, -ят.",
+        "Astuce : connaissez la forme « je » et la forme « tu » d'un verbe, et vous devinez toutes les autres.",
+        "Quelques verbes courants sont un peu irréguliers (жить → живу́, живёшь…) : ils sont dans le thème « Les verbes courants »."
+      ],
+      "table": {
+        "headers": ["", "чита́ть (lire)", "говори́ть (parler)", "жить (habiter)"],
+        "rows": [
+          ["я", "чита́ю", "говорю́", "живу́"],
+          ["ты", "чита́ешь", "говори́шь", "живёшь"],
+          ["он / она́", "чита́ет", "говори́т", "живёт"],
+          ["мы", "чита́ем", "говори́м", "живём"],
+          ["вы", "чита́ете", "говори́те", "живёте"],
+          ["они́", "чита́ют", "говоря́т", "живу́т"]
+        ]
+      },
+      "examples": [
+        { "ru": "Я чита́ю.", "fr": "Je lis." },
+        { "ru": "Вы говори́те по-францу́зски?", "fr": "Parlez-vous français ?" },
+        { "ru": "Мы живём в Пари́же.", "fr": "Nous habitons à Paris." }
+      ],
+      "exercises": [
+        { "type": "gap", "ru": "Я ___ по-ру́сски.", "fr": "Je parle russe.", "options": ["говорю́", "говори́т", "говори́шь"], "answer": "говорю́" },
+        { "type": "gap", "ru": "Ты ___ кни́гу.", "fr": "Tu lis un livre.", "options": ["чита́ешь", "чита́ю", "чита́ет"], "answer": "чита́ешь" },
+        { "type": "gap", "ru": "Мы ___ в Пари́же.", "fr": "Nous habitons à Paris.", "options": ["живём", "живёт", "живу́"], "answer": "живём" },
+        { "type": "gap", "ru": "Вы ___ по-францу́зски?", "fr": "Parlez-vous français ?", "options": ["говори́те", "говори́м", "говоря́т"], "answer": "говори́те" },
+        { "type": "gap", "ru": "Они́ ___ фи́зику.", "fr": "Ils étudient la physique.", "options": ["изуча́ют", "изуча́ет", "изуча́ем"], "answer": "изуча́ют" },
+        { "type": "gap", "ru": "Она́ ___ в ба́нке.", "fr": "Elle travaille dans une banque.", "options": ["рабо́тает", "рабо́таю", "рабо́тают"], "answer": "рабо́тает" }
+      ]
+    },
+    {
+      "id": "lieu",
+      "title": "Où ? в Москве́ (le lieu)",
+      "emoji": "📍",
+      "summary": "Après в (« à, dans »), la fin du nom change, le plus souvent en -е.",
+      "explain": [
+        "Première rencontre avec les « cas » : en russe, la fin d'un nom change selon son rôle dans la phrase. Pas de panique, on y va doucement.",
+        "Pour dire OÙ l'on est (« à Paris », « dans une banque »), on met в + le nom avec la terminaison -е : Пари́ж → в Пари́же, Москва́ → в Москве́, шко́ла → в шко́ле.",
+        "Les noms en -ия donnent -ии : Росси́я → в Росси́и, Фра́нция → во Фра́нции (во devant certains groupes de consonnes, pour faciliter la prononciation).",
+        "Les mots étrangers en -о, -е, -и ne changent jamais : в кафе́, в метро́, в такси́."
+      ],
+      "examples": [
+        { "ru": "Я живу́ в Пари́же.", "fr": "J'habite à Paris." },
+        { "ru": "Она́ рабо́тает в ба́нке.", "fr": "Elle travaille dans une banque." },
+        { "ru": "Мы в кафе́.", "fr": "Nous sommes au café." },
+        { "ru": "Я живу́ во Фра́нции.", "fr": "J'habite en France." }
+      ],
+      "exercises": [
+        { "type": "gap", "ru": "Я живу́ в ___.", "fr": "J'habite à Moscou.", "options": ["Москве́", "Москва́", "Москву́"], "answer": "Москве́" },
+        { "type": "gap", "ru": "Он рабо́тает в ___.", "fr": "Il travaille dans une banque.", "options": ["ба́нке", "банк", "ба́нку"], "answer": "ба́нке" },
+        { "type": "gap", "ru": "Я учу́сь в ___.", "fr": "J'étudie à l'université.", "options": ["университе́те", "университе́т", "университе́ту"], "answer": "университе́те" },
+        { "type": "gap", "ru": "Я живу́ во ___.", "fr": "J'habite en France.", "options": ["Фра́нции", "Фра́нция", "Фра́нцию"], "answer": "Фра́нции" },
+        { "type": "gap", "ru": "Мы в ___.", "fr": "Nous sommes au café.", "options": ["кафе́", "кафе́е", "кафу́"], "answer": "кафе́", "hint": "Mot étranger : il ne change pas." }
+      ]
+    },
+    {
+      "id": "objet",
+      "title": "Ce que je lis, ce que j'aime : кни́гу",
+      "emoji": "🎯",
+      "summary": "Le complément d'objet change seulement s'il est féminin : -а → -у, -я → -ю.",
+      "explain": [
+        "Deuxième cas à connaître : le mot qui « subit » l'action (je lis QUOI ? j'aime QUI ?).",
+        "Bonne nouvelle : les noms masculins de choses et les neutres ne changent pas : Я чита́ю журна́л. Я пью молоко́.",
+        "Les féminins changent : -а devient -у, -я devient -ю → кни́га → Я чита́ю кни́гу ; фи́зика → Я изуча́ю фи́зику.",
+        "C'est pour cela que vous dites déjà Я изуча́ю фи́зику dans votre présentation !"
+      ],
+      "examples": [
+        { "ru": "Я чита́ю кни́гу.", "fr": "Je lis un livre." },
+        { "ru": "Я люблю́ му́зыку.", "fr": "J'aime la musique." },
+        { "ru": "Я чита́ю журна́л.", "fr": "Je lis un magazine (masculin : pas de changement)." },
+        { "ru": "Я люблю́ ма́му.", "fr": "J'aime maman." }
+      ],
+      "exercises": [
+        { "type": "gap", "ru": "Я чита́ю ___.", "fr": "Je lis un livre.", "options": ["кни́гу", "кни́га", "кни́ге"], "answer": "кни́гу" },
+        { "type": "gap", "ru": "Я люблю́ ___.", "fr": "J'aime la musique.", "options": ["му́зыку", "му́зыка", "му́зыке"], "answer": "му́зыку" },
+        { "type": "gap", "ru": "Я изуча́ю ___.", "fr": "J'étudie la physique.", "options": ["фи́зику", "фи́зика", "фи́зике"], "answer": "фи́зику" },
+        { "type": "gap", "ru": "Я смотрю́ ___.", "fr": "Je regarde un film.", "options": ["фильм", "фи́льму", "фи́льме"], "answer": "фильм", "hint": "Masculin : pas de changement." },
+        { "type": "gap", "ru": "Я пью ___.", "fr": "Je bois de l'eau.", "options": ["во́ду", "вода́", "воде́"], "answer": "во́ду", "hint": "Attention, l'accent recule : вода́ → во́ду." }
+      ]
+    }
+  ]
+}

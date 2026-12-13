@@ -35,6 +35,8 @@
   --g1: #1e7d43; /* lettres amies */
   --g2: #b25e00; /* fausses amies */
   --g3: #5b3cc4; /* nouvelles */
+  --chart-1: #257de0; /* série des graphiques (palette vérifiée : contraste ≥ 3:1) */
+  --chart-grid: #e6e9f0;
   --radius: 14px;
   --shadow: 0 1px 2px rgb(0 0 0 / .06), 0 4px 14px rgb(0 0 0 / .05);
   --font: system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', Arial, sans-serif;
@@ -63,6 +65,8 @@
   --g1: #5fd08d;
   --g2: #ffb35c;
   --g3: #b4a1ff;
+  --chart-1: #338ced;
+  --chart-grid: #2a323e;
   --shadow: 0 1px 2px rgb(0 0 0 / .4);
   color-scheme: dark;
 }
@@ -86,6 +90,8 @@
     --g1: #5fd08d;
     --g2: #ffb35c;
     --g3: #b4a1ff;
+    --chart-1: #338ced;
+    --chart-grid: #2a323e;
     --shadow: 0 1px 2px rgb(0 0 0 / .4);
     color-scheme: dark;
   }
@@ -164,14 +170,16 @@ button, input, select, textarea { font: inherit; color: inherit; }
 
 @media (min-width: 760px) {
   .mainnav { position: static; border: 0; padding: 0; gap: 2px; justify-content: flex-start; }
-  .mainnav a, .mainnav a.secondary { display: flex; flex-direction: row; gap: 6px; font-size: 1rem; min-width: 0; padding: 8px 9px; }
-  .mainnav a span { font-size: .92rem; }
-  .more-btn, .more-panel { display: none !important; }
+  .mainnav a, .mainnav a.secondary, .more-btn { display: flex; flex-direction: row; gap: 6px; font-size: 1rem; min-width: 0; padding: 8px 9px; }
+  .mainnav a span, .more-btn span { font-size: .92rem; }
+  /* Sur ordinateur, « Plus » ouvre un menu déroulant sous l'en-tête (position calculée en JS). */
+  .more-panel { position: absolute; top: 100%; bottom: auto; right: auto; }
+  .more-panel a.mobile-only { display: none; }
 }
 /* Écran moyen : icônes seules pour que tout tienne sur une ligne. */
 @media (min-width: 760px) and (max-width: 1099px) {
-  .mainnav a span { display: none; }
-  .mainnav a { font-size: 1.2rem; padding: 8px 10px; }
+  .mainnav a span, .more-btn span { display: none; }
+  .mainnav a, .more-btn { font-size: 1.2rem; padding: 8px 10px; }
 }
 @media (max-width: 1250px) and (min-width: 760px) { .brand-name { display: none; } }
 @media (max-width: 420px) { .brand-name { display: none; } }

@@ -8,7 +8,7 @@
  * est injectable, ce qui permet de le tester avec Node.
  */
 import { today as todayFn, addDays } from './dates.js';
-import { review } from './srs.js';
+import { review, isLearned } from './srs.js';
 
 export const STORAGE_KEY = 'russe3mois.progress';
 export const CURRENT_VERSION = 1;
@@ -27,8 +27,8 @@ export function defaultState(today = todayFn()) {
     },
     cards: {}, // id → carte de répétition espacée (voir srs.js)
     seen: {}, // id → true pour les fiches simplement consultées (ex. lettres)
-    history: {}, // 'AAAA-MM-JJ' → { answers, correct }
-    plan: {}, // 'semaine-jour' → true (cases cochées du plan, module 9)
+    history: {}, // 'AAAA-MM-JJ' → { answers, correct, learned, tasks }
+    plan: {}, // 'semaine-jour-tâche' → date où la case a été cochée (module 9)
   };
 }
 
@@ -97,26 +97,49 @@ export function importJSON(text) {
 
 /* ---------- Opérations sur l'état (fonctions pures) ---------- */
 
-/** Enregistre une réponse : met à jour la carte SRS et l'historique du jour. */
+/** Nombre d'éléments « acquis » (boîte ≥ 4), tous modules confondus. */
+export function learnedCount(cards) {
+  return Object.values(cards).filter(isLearned).length;
+}
+
+/**
+ * Enregistre une réponse : met à jour la carte SRS et l'historique du jour.
+ * L'historique garde aussi le nombre total d'éléments acquis en fin de journée
+ * (« learned »), qui sert à tracer la courbe de progression.
+ */
 export function recordAnswer(state, id, correct, today = todayFn()) {
   const day = state.history[today] || { answers: 0, correct: 0 };
+  const cards = { ...state.cards, [id]: review(state.cards[id], correct, today) };
   return {
     ...state,
-    cards: { ...state.cards, [id]: review(state.cards[id], correct, today) },
+    cards,
     history: {
       ...state.history,
-      [today]: { answers: day.answers + 1, correct: day.correct + (correct ? 1 : 0) },
+      [today]: { ...day, answers: (day.answers || 0) + 1, correct: (day.correct || 0) + (correct ? 1 : 0), learned: learnedCount(cards) },
     },
   };
 }
 
 /**
- * Série de jours consécutifs avec au moins une réponse.
+ * Coche / décoche une tâche du plan (clé « semaine-jour-tâche », voir core/plan.js).
+ * Cocher une tâche compte aussi comme activité du jour pour la série.
+ */
+export function setTask(state, key, checked, today = todayFn()) {
+  const plan = { ...state.plan };
+  if (checked) plan[key] = today;
+  else delete plan[key];
+  const day = state.history[today] || { answers: 0, correct: 0 };
+  const tasks = Math.max(0, (day.tasks || 0) + (checked ? 1 : -1));
+  return { ...state, plan, history: { ...state.history, [today]: { ...day, tasks } } };
+}
+
+/**
+ * Série de jours consécutifs avec au moins une réponse (ou une tâche du plan cochée).
  * Si l'on n'a pas encore travaillé aujourd'hui, la série d'hier compte encore
  * (elle n'est « cassée » qu'à la fin de la journée).
  */
 export function computeStreak(history, today = todayFn()) {
-  const active = (d) => history[d] && history[d].answers > 0;
+  const active = (d) => isActiveDay(history[d]);
   let day = active(today) ? today : addDays(today, -1);
   let streak = 0;
   while (active(day)) {
@@ -124,6 +147,25 @@ export function computeStreak(history, today = todayFn()) {
     day = addDays(day, -1);
   }
   return streak;
+}
+
+/** Un jour compte comme « travaillé » s'il y a eu une réponse ou une tâche cochée. */
+export function isActiveDay(entry) {
+  return !!entry && ((entry.answers || 0) > 0 || (entry.tasks || 0) > 0);
+}
+
+/** Meilleure série de l'historique (jours consécutifs travaillés). */
+export function bestStreak(history) {
+  const days = Object.keys(history).filter((d) => isActiveDay(history[d])).sort();
+  let best = 0;
+  let run = 0;
+  let prev = null;
+  for (const d of days) {
+    run = prev && addDays(prev, 1) === d ? run + 1 : 1;
+    best = Math.max(best, run);
+    prev = d;
+  }
+  return best;
 }
 
 /* ---------- Store : l'état vivant de l'application ---------- */

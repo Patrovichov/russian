@@ -52,7 +52,8 @@ export function mount(container, ...children) {
 /**
  * Boutons « écouter » : 🔊 normal et 🐢 lent.
  * @param {string} text texte russe à prononcer
- * @param {object} opts { big, compact, label, voice: 'm'|'f' (personnage de dialogue) }
+ * @param {object} opts { big, compact, label, voice: 'm'|'f' (personnage de dialogue),
+ *                       single: true = seulement 🔊 (pour les tableaux serrés) }
  */
 export function listenButtons(text, opts = {}) {
   const play = async (btn, slow) => {
@@ -67,7 +68,7 @@ export function listenButtons(text, opts = {}) {
   const slow = h('button', { type: 'button', title: 'Écouter lentement', 'aria-label': `Écouter lentement ${opts.label || ''}`.trim() }, '🐢', opts.compact ? null : ' Lent');
   normal.addEventListener('click', () => play(normal, false));
   slow.addEventListener('click', () => play(slow, true));
-  return h('span', { class: `listen${opts.big ? ' big' : ''}` }, normal, slow);
+  return h('span', { class: `listen${opts.big ? ' big' : ''}` }, normal, opts.single ? null : slow);
 }
 
 /** Transcription latine avec la voyelle accentuée en gras. */

@@ -1,0 +1,1944 @@
+{
+ "_doc": "Plan de 12 semaines, jour par jour (20-30 min par jour). Chaque semaine : title, goal, days (7 jours) ; chaque jour : title, tasks [{text, href (lien vers une page du site, ex. #/vocabulaire/famille ou #/lettres?mode=audio), min (durée estimée)}]. Les cases cochées sont enregistrées sous la clé « semaine-jour-tâche » (ex. 3-2-0) : modifier l'ordre des tâches d'un jour déjà commencé décale ses coches.",
+ "weeks": [
+  {
+   "week": 1,
+   "title": "L'alphabet (1) : les lettres faciles",
+   "goal": "Lire les 12 lettres « amies » et « fausses amies », puis les premières nouvelles.",
+   "days": [
+    {
+     "title": "Les lettres amies",
+     "tasks": [
+      {
+       "text": "Découvrir les 5 lettres amies (А К М О Т) : ouvrez chaque fiche et écoutez le mot",
+       "href": "#/alphabet",
+       "min": 10
+      },
+      {
+       "text": "Quiz « Je vois → je choisis le son » (lettres amies)",
+       "href": "#/lettres?groupe=amies&mode=visual",
+       "min": 5
+      },
+      {
+       "text": "Recopier А, К, М, О, Т au doigt ou à la souris",
+       "href": "#/ecriture",
+       "min": 10
+      }
+     ]
+    },
+    {
+     "title": "Les fausses amies",
+     "tasks": [
+      {
+       "text": "Découvrir les 7 fausses amies (В Е Н Р С У Х) : attention aux pièges !",
+       "href": "#/alphabet",
+       "min": 10
+      },
+      {
+       "text": "Quiz « J'entends → je choisis la lettre » (fausses amies)",
+       "href": "#/lettres?groupe=fausses&mode=audio",
+       "min": 5
+      },
+      {
+       "text": "Lire la liste des mots du niveau 1 à voix haute",
+       "href": "#/lecture",
+       "min": 10
+      }
+     ]
+    },
+    {
+     "title": "Premiers mots",
+     "tasks": [
+      {
+       "text": "Jeu « Associer lettres et sons »",
+       "href": "#/lettres?mode=match",
+       "min": 5
+      },
+      {
+       "text": "Lecture : séance niveau 1",
+       "href": "#/lecture?niveau=1",
+       "min": 10
+      },
+      {
+       "text": "Recopier В, Е, Н, Р, С, У, Х",
+       "href": "#/ecriture",
+       "min": 10
+      }
+     ]
+    },
+    {
+     "title": "Nouvelles lettres (1)",
+     "tasks": [
+      {
+       "text": "Découvrir Б Г Д И Л П Ф З (vue « Groupes », section nouvelles)",
+       "href": "#/alphabet",
+       "min": 10
+      },
+      {
+       "text": "Quiz « Je vois → je choisis le son » (nouvelles)",
+       "href": "#/lettres?groupe=nouvelles&mode=visual",
+       "min": 5
+      },
+      {
+       "text": "Lire « Sons difficiles » : le О non accentué qui se dit « a »",
+       "href": "#/alphabet?vue=sons",
+       "min": 5
+      }
+     ]
+    },
+    {
+     "title": "Lire avec les nouvelles lettres",
+     "tasks": [
+      {
+       "text": "Quiz « J'entends → je choisis la lettre »",
+       "href": "#/lettres?mode=audio",
+       "min": 5
+      },
+      {
+       "text": "Lecture : séance niveau 2",
+       "href": "#/lecture?niveau=2",
+       "min": 10
+      },
+      {
+       "text": "Recopier Б, Г, Д, И, Л, П, Ф, З",
+       "href": "#/ecriture",
+       "min": 10
+      }
+     ]
+    },
+    {
+     "title": "Premiers « bonjour »",
+     "tasks": [
+      {
+       "text": "Jeu « Associer lettres et sons »",
+       "href": "#/lettres?mode=match",
+       "min": 5
+      },
+      {
+       "text": "Lecture : séance niveau 2",
+       "href": "#/lecture?niveau=2",
+       "min": 10
+      },
+      {
+       "text": "Vocabulaire « Salutations » : écouter la liste et faire les cartes",
+       "href": "#/vocabulaire/salutations",
+       "min": 10
+      }
+     ]
+    },
+    {
+     "title": "Révision de la semaine",
+     "tasks": [
+      {
+       "text": "Quiz lettres : 2 séances (les lettres ratées reviennent)",
+       "href": "#/lettres",
+       "min": 10
+      },
+      {
+       "text": "Dictée : mots courts",
+       "href": "#/ecriture?vue=dictee",
+       "min": 5
+      },
+      {
+       "text": "Lecture : séance niveau 1 ou 2 (votre choix)",
+       "href": "#/lecture",
+       "min": 10
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "week": 2,
+   "title": "L'alphabet (2) : les lettres nouvelles",
+   "goal": "Connaître les 33 lettres et lire n'importe quel mot, lentement.",
+   "days": [
+    {
+     "title": "Les chuintantes",
+     "tasks": [
+      {
+       "text": "Découvrir Ж Ш Щ Ч Ц",
+       "href": "#/alphabet",
+       "min": 10
+      },
+      {
+       "text": "Sons difficiles : ш, щ, ч, ж",
+       "href": "#/alphabet?vue=sons",
+       "min": 5
+      },
+      {
+       "text": "Quiz « Je vois → je choisis le son » (nouvelles)",
+       "href": "#/lettres?groupe=nouvelles&mode=visual",
+       "min": 5
+      },
+      {
+       "text": "Recopier Ж, Ш, Щ, Ч, Ц",
+       "href": "#/ecriture",
+       "min": 5
+      }
+     ]
+    },
+    {
+     "title": "Les voyelles",
+     "tasks": [
+      {
+       "text": "Découvrir Ы Э Ю Я Ё Й",
+       "href": "#/alphabet",
+       "min": 10
+      },
+      {
+       "text": "Sons difficiles : le ы et le tableau des voyelles",
+       "href": "#/alphabet?vue=sons",
+       "min": 5
+      },
+      {
+       "text": "Quiz « J'entends → je choisis la lettre » (nouvelles)",
+       "href": "#/lettres?groupe=nouvelles&mode=audio",
+       "min": 5
+      },
+      {
+       "text": "Recopier Ы, Э, Ю, Я, Й",
+       "href": "#/ecriture",
+       "min": 5
+      }
+     ]
+    },
+    {
+     "title": "Les signes et les consonnes molles",
+     "tasks": [
+      {
+       "text": "Découvrir Ь et Ъ (et les lettres restantes)",
+       "href": "#/alphabet",
+       "min": 5
+      },
+      {
+       "text": "Sons difficiles : consonnes dures / molles, ь et ъ",
+       "href": "#/alphabet?vue=sons",
+       "min": 10
+      },
+      {
+       "text": "Jeu « Associer lettres et sons »",
+       "href": "#/lettres?mode=match",
+       "min": 5
+      },
+      {
+       "text": "Lettres : 1 séance au choix",
+       "href": "#/lettres",
+       "min": 5
+      }
+     ]
+    },
+    {
+     "title": "Lire des mots plus longs",
+     "tasks": [
+      {
+       "text": "Lecture : séance niveau 3",
+       "href": "#/lecture?niveau=3",
+       "min": 10
+      },
+      {
+       "text": "Quiz lettres : 1 séance",
+       "href": "#/lettres",
+       "min": 5
+      },
+      {
+       "text": "Recopier les lettres que vous ratez le plus",
+       "href": "#/ecriture",
+       "min": 10
+      }
+     ]
+    },
+    {
+     "title": "Écrire en cyrillique",
+     "tasks": [
+      {
+       "text": "Dictée : mots courts",
+       "href": "#/ecriture?vue=dictee",
+       "min": 10
+      },
+      {
+       "text": "Lecture : séance niveau 3",
+       "href": "#/lecture?niveau=3",
+       "min": 10
+      },
+      {
+       "text": "Lettres : 1 séance au choix",
+       "href": "#/lettres",
+       "min": 5
+      }
+     ]
+    },
+    {
+     "title": "Tout l'alphabet",
+     "tasks": [
+      {
+       "text": "Lecture : séance niveau 4",
+       "href": "#/lecture?niveau=4",
+       "min": 10
+      },
+      {
+       "text": "Dictée : mots internationaux",
+       "href": "#/ecriture?vue=dictee",
+       "min": 10
+      },
+      {
+       "text": "Vocabulaire « Salutations » : cartes",
+       "href": "#/vocabulaire/salutations",
+       "min": 5
+      }
+     ]
+    },
+    {
+     "title": "Bilan alphabet",
+     "tasks": [
+      {
+       "text": "Quiz lettres : les 3 exercices, sur toutes les lettres",
+       "href": "#/lettres",
+       "min": 10
+      },
+      {
+       "text": "Lecture : niveau 4",
+       "href": "#/lecture?niveau=4",
+       "min": 10
+      },
+      {
+       "text": "Vérifiez dans « Progrès » : objectif ≥ 25 lettres acquises",
+       "href": "#/progres",
+       "min": 5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "week": 3,
+   "title": "Se présenter (1)",
+   "goal": "Dire bonjour, son prénom, sa nationalité et ce qu'on fait.",
+   "days": [
+    {
+     "title": "Bonjour !",
+     "tasks": [
+      {
+       "text": "Vocabulaire « Salutations » : cartes",
+       "href": "#/vocabulaire/salutations",
+       "min": 10
+      },
+      {
+       "text": "Grammaire : pas de verbe « être »",
+       "href": "#/grammaire/etre",
+       "min": 10
+      },
+      {
+       "text": "Révision du jour (vocabulaire)",
+       "href": "#/vocabulaire",
+       "min": 5
+      }
+     ]
+    },
+    {
+     "title": "Je m'appelle…",
+     "tasks": [
+      {
+       "text": "Phrases « Se présenter » : écouter et répéter",
+       "href": "#/phrases/presentation",
+       "min": 15
+      },
+      {
+       "text": "Écoute : « Anna se présente »",
+       "href": "#/ecoute/anna",
+       "min": 5
+      },
+      {
+       "text": "Révision du jour (vocabulaire)",
+       "href": "#/vocabulaire",
+       "min": 5
+      },
+      {
+       "text": "Lettres : 1 séance au choix",
+       "href": "#/lettres",
+       "min": 5
+      }
+     ]
+    },
+    {
+     "title": "Qui je suis",
+     "tasks": [
+      {
+       "text": "Vocabulaire « Se présenter » : cartes",
+       "href": "#/vocabulaire/presentation",
+       "min": 10
+      },
+      {
+       "text": "Grammaire : masculin, féminin, neutre",
+       "href": "#/grammaire/genres",
+       "min": 10
+      },
+      {
+       "text": "Révision du jour (vocabulaire)",
+       "href": "#/vocabulaire",
+       "min": 5
+      }
+     ]
+    },
+    {
+     "title": "Je viens de France",
+     "tasks": [
+      {
+       "text": "Phrases « Se présenter » : mode « Je traduis »",
+       "href": "#/phrases/presentation",
+       "min": 10
+      },
+      {
+       "text": "Dictée : thème « Se présenter »",
+       "href": "#/ecriture?vue=dictee",
+       "min": 10
+      },
+      {
+       "text": "Révision du jour (vocabulaire)",
+       "href": "#/vocabulaire",
+       "min": 5
+      },
+      {
+       "text": "Lettres : 1 séance au choix",
+       "href": "#/lettres",
+       "min": 5
+      }
+     ]
+    },
+    {
+     "title": "Écouter des présentations",
+     "tasks": [
+      {
+       "text": "Écoute : « Pierre se présente »",
+       "href": "#/ecoute/pierre",
+       "min": 10
+      },
+      {
+       "text": "Vocabulaire « Se présenter » : cartes",
+       "href": "#/vocabulaire/presentation",
+       "min": 10
+      },
+      {
+       "text": "Révision du jour (vocabulaire)",
+       "href": "#/vocabulaire",
+       "min": 5
+      }
+     ]
+    },
+    {
+     "title": "Ma présentation",
+     "tasks": [
+      {
+       "text": "Dites à voix haute votre présentation : prénom, nationalité, métier ou études (« Répétez après moi » vous aide)",
+       "href": "#/phrases/presentation",
+       "min": 10
+      },
+      {
+       "text": "Lecture : niveau 4",
+       "href": "#/lecture?niveau=4",
+       "min": 5
+      },
+      {
+       "text": "Révision du jour (vocabulaire)",
+       "href": "#/vocabulaire",
+       "min": 5
+      },
+      {
+       "text": "Lettres : 1 séance au choix",
+       "href": "#/lettres",
+       "min": 5
+      }
+     ]
+    },
+    {
+     "title": "Révision de la semaine",
+     "tasks": [
+      {
+       "text": "Révision du jour (vocabulaire)",
+       "href": "#/vocabulaire",
+       "min": 5
+      },
+      {
+       "text": "Phrases « Se présenter » : refaire le mode « Je traduis »",
+       "href": "#/phrases/presentation",
+       "min": 10
+      },
+      {
+       "text": "Quiz lettres : 1 séance",
+       "href": "#/lettres",
+       "min": 5
+      },
+      {
+       "text": "Réécouter « Anna » à vitesse 1,0×",
+       "href": "#/ecoute/anna",
+       "min": 5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "week": 4,
+   "title": "Se présenter (2) : les nombres et l'âge",
+   "goal": "Compter jusqu'à 100 et dire son âge.",
+   "days": [
+    {
+     "title": "Compter jusqu'à 10",
+     "tasks": [
+      {
+       "text": "Vocabulaire « Nombres » : écouter 0 à 20, puis cartes",
+       "href": "#/vocabulaire/nombres",
+       "min": 15
+      },
+      {
+       "text": "Lettres : 1 séance",
+       "href": "#/lettres",
+       "min": 5
+      },
+      {
+       "text": "Révision du jour (vocabulaire)",
+       "href": "#/vocabulaire",
+       "min": 5
+      }
+     ]
+    },
+    {
+     "title": "Jusqu'à 100",
+     "tasks": [
+      {
+       "text": "Vocabulaire « Nombres » : dizaines, puis « Nombres à l'oreille »",
+       "href": "#/vocabulaire/nombres",
+       "min": 15
+      },
+      {
+       "text": "Dictée : thème « Nombres »",
+       "href": "#/ecriture?vue=dictee",
+       "min": 5
+      },
+      {
+       "text": "Révision du jour (vocabulaire)",
+       "href": "#/vocabulaire",
+       "min": 5
+      },
+      {
+       "text": "Lettres : 1 séance au choix",
+       "href": "#/lettres",
+       "min": 5
+      }
+     ]
+    },
+    {
+     "title": "Dire son âge",
+     "tasks": [
+      {
+       "text": "Grammaire : dire son âge",
+       "href": "#/grammaire/age",
+       "min": 10
+      },
+      {
+       "text": "Vocabulaire « Nombres » : « Nombres à l'oreille »",
+       "href": "#/vocabulaire/nombres",
+       "min": 10
+      },
+      {
+       "text": "Révision du jour (vocabulaire)",
+       "href": "#/vocabulaire",
+       "min": 5
+      }
+     ]
+    },
+    {
+     "title": "Questions de base",
+     "tasks": [
+      {
+       "text": "Phrases « Questions utiles » : écouter et répéter",
+       "href": "#/phrases/questions",
+       "min": 15
+      },
+      {
+       "text": "Écoute : « Pierre se présente »",
+       "href": "#/ecoute/pierre",
+       "min": 5
+      },
+      {
+       "text": "Révision du jour (vocabulaire)",
+       "href": "#/vocabulaire",
+       "min": 5
+      },
+      {
+       "text": "Lettres : 1 séance au choix",
+       "href": "#/lettres",
+       "min": 5
+      }
+     ]
+    },
+    {
+     "title": "Faire connaissance",
+     "tasks": [
+      {
+       "text": "Dialogue « Faire connaissance » : écouter en entier, puis ligne par ligne",
+       "href": "#/phrases/dialogue/connaissance",
+       "min": 15
+      },
+      {
+       "text": "Vocabulaire « Nombres » : cartes",
+       "href": "#/vocabulaire/nombres",
+       "min": 5
+      },
+      {
+       "text": "Révision du jour (vocabulaire)",
+       "href": "#/vocabulaire",
+       "min": 5
+      }
+     ]
+    },
+    {
+     "title": "Jouer le dialogue",
+     "tasks": [
+      {
+       "text": "Dialogue « Faire connaissance » : jouez le rôle B",
+       "href": "#/phrases/dialogue/connaissance",
+       "min": 15
+      },
+      {
+       "text": "Grammaire : refaire « Dire son âge »",
+       "href": "#/grammaire/age",
+       "min": 5
+      },
+      {
+       "text": "Révision du jour (vocabulaire)",
+       "href": "#/vocabulaire",
+       "min": 5
+      },
+      {
+       "text": "Lettres : 1 séance au choix",
+       "href": "#/lettres",
+       "min": 5
+      }
+     ]
+    },
+    {
+     "title": "Révision de la semaine",
+     "tasks": [
+      {
+       "text": "Révision du jour (vocabulaire)",
+       "href": "#/vocabulaire",
+       "min": 5
+      },
+      {
+       "text": "« Nombres à l'oreille » : 1 séance",
+       "href": "#/vocabulaire/nombres",
+       "min": 5
+      },
+      {
+       "text": "Dialogue « Faire connaissance » : jouez le rôle A",
+       "href": "#/phrases/dialogue/connaissance",
+       "min": 10
+      },
+      {
+       "text": "Ma présentation à voix haute, avec mon âge",
+       "href": "#/phrases/presentation",
+       "min": 5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "week": 5,
+   "title": "La famille",
+   "goal": "Présenter sa famille et dire « j'ai… ».",
+   "days": [
+    {
+     "title": "Les membres de la famille",
+     "tasks": [
+      {
+       "text": "Vocabulaire « Famille » : écouter, puis cartes",
+       "href": "#/vocabulaire/famille",
+       "min": 15
+      },
+      {
+       "text": "Lettres : 1 séance",
+       "href": "#/lettres",
+       "min": 5
+      },
+      {
+       "text": "Révision du jour (vocabulaire)",
+       "href": "#/vocabulaire",
+       "min": 5
+      }
+     ]
+    },
+    {
+     "title": "J'ai un frère",
+     "tasks": [
+      {
+       "text": "Grammaire : « J'ai » (у меня́ есть)",
+       "href": "#/grammaire/avoir",
+       "min": 10
+      },
+      {
+       "text": "Vocabulaire « Famille » : cartes",
+       "href": "#/vocabulaire/famille",
+       "min": 10
+      },
+      {
+       "text": "Révision du jour (vocabulaire)",
+       "href": "#/vocabulaire",
+       "min": 5
+      },
+      {
+       "text": "Lettres : 1 séance au choix",
+       "href": "#/lettres",
+       "min": 5
+      }
+     ]
+    },
+    {
+     "title": "Écouter une famille",
+     "tasks": [
+      {
+       "text": "Écoute : « Ma famille »",
+       "href": "#/ecoute/famille",
+       "min": 10
+      },
+      {
+       "text": "Phrases « Questions utiles » : mode « Je traduis »",
+       "href": "#/phrases/questions",
+       "min": 10
+      },
+      {
+       "text": "Révision du jour (vocabulaire)",
+       "href": "#/vocabulaire",
+       "min": 5
+      }
+     ]
+    },
+    {
+     "title": "Plusieurs",
+     "tasks": [
+      {
+       "text": "Grammaire : le pluriel",
+       "href": "#/grammaire/pluriel",
+       "min": 10
+      },
+      {
+       "text": "Dictée : thème « Famille »",
+       "href": "#/ecriture?vue=dictee",
+       "min": 10
+      },
+      {
+       "text": "Révision du jour (vocabulaire)",
+       "href": "#/vocabulaire",
+       "min": 5
+      },
+      {
+       "text": "Lettres : 1 séance au choix",
+       "href": "#/lettres",
+       "min": 5
+      }
+     ]
+    },
+    {
+     "title": "Parler de sa famille",
+     "tasks": [
+      {
+       "text": "Dites à voix haute : « У меня́ есть… », le prénom et l'âge d'un proche",
+       "href": "#/phrases/presentation",
+       "min": 10
+      },
+      {
+       "text": "Vocabulaire « Famille » : cartes",
+       "href": "#/vocabulaire/famille",
+       "min": 10
+      },
+      {
+       "text": "Révision du jour (vocabulaire)",
+       "href": "#/vocabulaire",
+       "min": 5
+      }
+     ]
+    },
+    {
+     "title": "Bilan famille",
+     "tasks": [
+      {
+       "text": "Écoute : « Ma famille » à vitesse 1,0×",
+       "href": "#/ecoute/famille",
+       "min": 5
+      },
+      {
+       "text": "Grammaire : refaire « J'ai »",
+       "href": "#/grammaire/avoir",
+       "min": 10
+      },
+      {
+       "text": "Dialogue « Faire connaissance » : un rôle au choix",
+       "href": "#/phrases/dialogue/connaissance",
+       "min": 5
+      },
+      {
+       "text": "Révision du jour (vocabulaire)",
+       "href": "#/vocabulaire",
+       "min": 5
+      }
+     ]
+    },
+    {
+     "title": "Révision de la semaine",
+     "tasks": [
+      {
+       "text": "Révision du jour (vocabulaire)",
+       "href": "#/vocabulaire",
+       "min": 5
+      },
+      {
+       "text": "Vocabulaire « Famille » : cartes français → russe",
+       "href": "#/vocabulaire/famille",
+       "min": 10
+      },
+      {
+       "text": "Grammaire : refaire « Le pluriel »",
+       "href": "#/grammaire/pluriel",
+       "min": 5
+      },
+      {
+       "text": "Dictée : mots courts",
+       "href": "#/ecriture?vue=dictee",
+       "min": 5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "week": 6,
+   "title": "Les verbes du quotidien",
+   "goal": "Dire ce que je fais : je parle, je lis, j'habite, je ne comprends pas.",
+   "days": [
+    {
+     "title": "Les verbes courants",
+     "tasks": [
+      {
+       "text": "Vocabulaire « Verbes courants » : écouter avec les formes je / tu",
+       "href": "#/vocabulaire/verbes",
+       "min": 15
+      },
+      {
+       "text": "Lettres : 1 séance",
+       "href": "#/lettres",
+       "min": 5
+      },
+      {
+       "text": "Révision du jour (vocabulaire)",
+       "href": "#/vocabulaire",
+       "min": 5
+      }
+     ]
+    },
+    {
+     "title": "Conjuguer",
+     "tasks": [
+      {
+       "text": "Grammaire : les verbes au présent",
+       "href": "#/grammaire/present",
+       "min": 15
+      },
+      {
+       "text": "Vocabulaire « Verbes courants » : cartes",
+       "href": "#/vocabulaire/verbes",
+       "min": 5
+      },
+      {
+       "text": "Révision du jour (vocabulaire)",
+       "href": "#/vocabulaire",
+       "min": 5
+      },
+      {
+       "text": "Lettres : 1 séance au choix",
+       "href": "#/lettres",
+       "min": 5
+      }
+     ]
+    },
+    {
+     "title": "Dire non",
+     "tasks": [
+      {
+       "text": "Grammaire : не et нет",
+       "href": "#/grammaire/negation",
+       "min": 10
+      },
+      {
+       "text": "Phrases « Survie » : écouter et répéter",
+       "href": "#/phrases/survie",
+       "min": 10
+      },
+      {
+       "text": "Révision du jour (vocabulaire)",
+       "href": "#/vocabulaire",
+       "min": 5
+      }
+     ]
+    },
+    {
+     "title": "Ma journée",
+     "tasks": [
+      {
+       "text": "Écoute : « Ma journée »",
+       "href": "#/ecoute/journee",
+       "min": 10
+      },
+      {
+       "text": "Vocabulaire « Verbes courants » : cartes",
+       "href": "#/vocabulaire/verbes",
+       "min": 10
+      },
+      {
+       "text": "Révision du jour (vocabulaire)",
+       "href": "#/vocabulaire",
+       "min": 5
+      },
+      {
+       "text": "Lettres : 1 séance au choix",
+       "href": "#/lettres",
+       "min": 5
+      }
+     ]
+    },
+    {
+     "title": "Survivre en russe",
+     "tasks": [
+      {
+       "text": "Phrases « Survie » : mode « Je traduis »",
+       "href": "#/phrases/survie",
+       "min": 10
+      },
+      {
+       "text": "Dictée : thème « Verbes courants »",
+       "href": "#/ecriture?vue=dictee",
+       "min": 10
+      },
+      {
+       "text": "Révision du jour (vocabulaire)",
+       "href": "#/vocabulaire",
+       "min": 5
+      }
+     ]
+    },
+    {
+     "title": "Conversation",
+     "tasks": [
+      {
+       "text": "Dialogue « Faire connaissance » : jouez les deux rôles",
+       "href": "#/phrases/dialogue/connaissance",
+       "min": 15
+      },
+      {
+       "text": "Grammaire : refaire « Les verbes au présent »",
+       "href": "#/grammaire/present",
+       "min": 5
+      },
+      {
+       "text": "Révision du jour (vocabulaire)",
+       "href": "#/vocabulaire",
+       "min": 5
+      },
+      {
+       "text": "Lettres : 1 séance au choix",
+       "href": "#/lettres",
+       "min": 5
+      }
+     ]
+    },
+    {
+     "title": "Révision de la semaine",
+     "tasks": [
+      {
+       "text": "Révision du jour (vocabulaire)",
+       "href": "#/vocabulaire",
+       "min": 5
+      },
+      {
+       "text": "Grammaire : refaire « Dire non »",
+       "href": "#/grammaire/negation",
+       "min": 5
+      },
+      {
+       "text": "Écoute : « Ma journée » à vitesse 1,0×",
+       "href": "#/ecoute/journee",
+       "min": 5
+      },
+      {
+       "text": "Présentez-vous à voix haute : qui vous êtes, ce que vous faites, ce que vous aimez",
+       "href": "#/phrases/presentation",
+       "min": 10
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "week": 7,
+   "title": "Au café",
+   "goal": "Commander à boire et à manger, demander le prix.",
+   "days": [
+    {
+     "title": "Manger et boire",
+     "tasks": [
+      {
+       "text": "Vocabulaire « Nourriture » : écouter, puis cartes",
+       "href": "#/vocabulaire/nourriture",
+       "min": 15
+      },
+      {
+       "text": "Lettres : 1 séance",
+       "href": "#/lettres",
+       "min": 5
+      },
+      {
+       "text": "Révision du jour (vocabulaire)",
+       "href": "#/vocabulaire",
+       "min": 5
+      }
+     ]
+    },
+    {
+     "title": "Le dialogue du café",
+     "tasks": [
+      {
+       "text": "Dialogue « Au café » : écouter, puis ligne par ligne",
+       "href": "#/phrases/dialogue/cafe",
+       "min": 15
+      },
+      {
+       "text": "Vocabulaire « Nourriture » : cartes",
+       "href": "#/vocabulaire/nourriture",
+       "min": 5
+      },
+      {
+       "text": "Révision du jour (vocabulaire)",
+       "href": "#/vocabulaire",
+       "min": 5
+      },
+      {
+       "text": "Lettres : 1 séance au choix",
+       "href": "#/lettres",
+       "min": 5
+      }
+     ]
+    },
+    {
+     "title": "Je voudrais un café",
+     "tasks": [
+      {
+       "text": "Grammaire : ce que je lis, ce que j'aime (кни́гу)",
+       "href": "#/grammaire/objet",
+       "min": 10
+      },
+      {
+       "text": "Écoute : « Samedi au café »",
+       "href": "#/ecoute/cafe",
+       "min": 10
+      },
+      {
+       "text": "Révision du jour (vocabulaire)",
+       "href": "#/vocabulaire",
+       "min": 5
+      }
+     ]
+    },
+    {
+     "title": "Commander",
+     "tasks": [
+      {
+       "text": "Dialogue « Au café » : jouez le client",
+       "href": "#/phrases/dialogue/cafe",
+       "min": 15
+      },
+      {
+       "text": "Dictée : thème « Nourriture »",
+       "href": "#/ecriture?vue=dictee",
+       "min": 5
+      },
+      {
+       "text": "Révision du jour (vocabulaire)",
+       "href": "#/vocabulaire",
+       "min": 5
+      },
+      {
+       "text": "Lettres : 1 séance au choix",
+       "href": "#/lettres",
+       "min": 5
+      }
+     ]
+    },
+    {
+     "title": "Les prix",
+     "tasks": [
+      {
+       "text": "« Nombres à l'oreille » : 1 séance",
+       "href": "#/vocabulaire/nombres",
+       "min": 10
+      },
+      {
+       "text": "Écoute : « Samedi au café » à vitesse 1,0×",
+       "href": "#/ecoute/cafe",
+       "min": 10
+      },
+      {
+       "text": "Révision du jour (vocabulaire)",
+       "href": "#/vocabulaire",
+       "min": 5
+      }
+     ]
+    },
+    {
+     "title": "Bilan café",
+     "tasks": [
+      {
+       "text": "Dialogue « Au café » : jouez le serveur",
+       "href": "#/phrases/dialogue/cafe",
+       "min": 10
+      },
+      {
+       "text": "Grammaire : refaire « Ce que je lis… »",
+       "href": "#/grammaire/objet",
+       "min": 10
+      },
+      {
+       "text": "Révision du jour (vocabulaire)",
+       "href": "#/vocabulaire",
+       "min": 5
+      },
+      {
+       "text": "Lettres : 1 séance au choix",
+       "href": "#/lettres",
+       "min": 5
+      }
+     ]
+    },
+    {
+     "title": "Révision de la semaine",
+     "tasks": [
+      {
+       "text": "Révision du jour (vocabulaire)",
+       "href": "#/vocabulaire",
+       "min": 5
+      },
+      {
+       "text": "Vocabulaire « Nourriture » : cartes français → russe",
+       "href": "#/vocabulaire/nourriture",
+       "min": 10
+      },
+      {
+       "text": "Dialogue « Au café » : sans regarder la traduction",
+       "href": "#/phrases/dialogue/cafe",
+       "min": 10
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "week": 8,
+   "title": "En ville",
+   "goal": "Demander son chemin et comprendre la réponse.",
+   "days": [
+    {
+     "title": "Les lieux",
+     "tasks": [
+      {
+       "text": "Vocabulaire « Lieux » : écouter, puis cartes",
+       "href": "#/vocabulaire/lieux",
+       "min": 15
+      },
+      {
+       "text": "Lettres : 1 séance",
+       "href": "#/lettres",
+       "min": 5
+      },
+      {
+       "text": "Révision du jour (vocabulaire)",
+       "href": "#/vocabulaire",
+       "min": 5
+      }
+     ]
+    },
+    {
+     "title": "Où ?",
+     "tasks": [
+      {
+       "text": "Grammaire : où ? (в Москве́)",
+       "href": "#/grammaire/lieu",
+       "min": 15
+      },
+      {
+       "text": "Vocabulaire « Lieux » : cartes",
+       "href": "#/vocabulaire/lieux",
+       "min": 5
+      },
+      {
+       "text": "Révision du jour (vocabulaire)",
+       "href": "#/vocabulaire",
+       "min": 5
+      },
+      {
+       "text": "Lettres : 1 séance au choix",
+       "href": "#/lettres",
+       "min": 5
+      }
+     ]
+    },
+    {
+     "title": "Demander son chemin",
+     "tasks": [
+      {
+       "text": "Dialogue « Demander son chemin » : écouter, puis ligne par ligne",
+       "href": "#/phrases/dialogue/chemin",
+       "min": 15
+      },
+      {
+       "text": "Phrases « Survie » : écouter",
+       "href": "#/phrases/survie",
+       "min": 5
+      },
+      {
+       "text": "Révision du jour (vocabulaire)",
+       "href": "#/vocabulaire",
+       "min": 5
+      }
+     ]
+    },
+    {
+     "title": "Comprendre la réponse",
+     "tasks": [
+      {
+       "text": "Écoute : « Où est la pharmacie ? »",
+       "href": "#/ecoute/chemin",
+       "min": 10
+      },
+      {
+       "text": "Dictée : thème « Lieux »",
+       "href": "#/ecriture?vue=dictee",
+       "min": 10
+      },
+      {
+       "text": "Révision du jour (vocabulaire)",
+       "href": "#/vocabulaire",
+       "min": 5
+      },
+      {
+       "text": "Lettres : 1 séance au choix",
+       "href": "#/lettres",
+       "min": 5
+      }
+     ]
+    },
+    {
+     "title": "Jouer la scène",
+     "tasks": [
+      {
+       "text": "Dialogue « Demander son chemin » : jouez le passant perdu",
+       "href": "#/phrases/dialogue/chemin",
+       "min": 15
+      },
+      {
+       "text": "Vocabulaire « Lieux » : cartes",
+       "href": "#/vocabulaire/lieux",
+       "min": 5
+      },
+      {
+       "text": "Révision du jour (vocabulaire)",
+       "href": "#/vocabulaire",
+       "min": 5
+      }
+     ]
+    },
+    {
+     "title": "Bilan ville",
+     "tasks": [
+      {
+       "text": "Grammaire : refaire « Où ? »",
+       "href": "#/grammaire/lieu",
+       "min": 10
+      },
+      {
+       "text": "Écoute : « Où est la pharmacie ? » à vitesse 1,0×",
+       "href": "#/ecoute/chemin",
+       "min": 10
+      },
+      {
+       "text": "Révision du jour (vocabulaire)",
+       "href": "#/vocabulaire",
+       "min": 5
+      },
+      {
+       "text": "Lettres : 1 séance au choix",
+       "href": "#/lettres",
+       "min": 5
+      }
+     ]
+    },
+    {
+     "title": "Révision de la semaine",
+     "tasks": [
+      {
+       "text": "Révision du jour (vocabulaire)",
+       "href": "#/vocabulaire",
+       "min": 5
+      },
+      {
+       "text": "Dialogue « Demander son chemin » : l'autre rôle",
+       "href": "#/phrases/dialogue/chemin",
+       "min": 10
+      },
+      {
+       "text": "Dialogue « Au café » : un rôle au choix",
+       "href": "#/phrases/dialogue/cafe",
+       "min": 10
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "week": 9,
+   "title": "Les courses",
+   "goal": "Acheter quelque chose, comprendre un prix.",
+   "days": [
+    {
+     "title": "Au magasin",
+     "tasks": [
+      {
+       "text": "Dialogue « Au magasin » : écouter, puis ligne par ligne",
+       "href": "#/phrases/dialogue/magasin",
+       "min": 15
+      },
+      {
+       "text": "Lettres : 1 séance",
+       "href": "#/lettres",
+       "min": 5
+      },
+      {
+       "text": "Révision du jour (vocabulaire)",
+       "href": "#/vocabulaire",
+       "min": 5
+      }
+     ]
+    },
+    {
+     "title": "Combien ça coûte ?",
+     "tasks": [
+      {
+       "text": "« Nombres à l'oreille » : 2 séances",
+       "href": "#/vocabulaire/nombres",
+       "min": 10
+      },
+      {
+       "text": "Vocabulaire « Nourriture » : cartes",
+       "href": "#/vocabulaire/nourriture",
+       "min": 10
+      },
+      {
+       "text": "Révision du jour (vocabulaire)",
+       "href": "#/vocabulaire",
+       "min": 5
+      },
+      {
+       "text": "Lettres : 1 séance au choix",
+       "href": "#/lettres",
+       "min": 5
+      }
+     ]
+    },
+    {
+     "title": "Acheter",
+     "tasks": [
+      {
+       "text": "Dialogue « Au magasin » : jouez le client",
+       "href": "#/phrases/dialogue/magasin",
+       "min": 15
+      },
+      {
+       "text": "Grammaire : refaire « Ce que je lis… »",
+       "href": "#/grammaire/objet",
+       "min": 5
+      },
+      {
+       "text": "Révision du jour (vocabulaire)",
+       "href": "#/vocabulaire",
+       "min": 5
+      }
+     ]
+    },
+    {
+     "title": "Écrire sa liste",
+     "tasks": [
+      {
+       "text": "Dictée : thème « Nourriture »",
+       "href": "#/ecriture?vue=dictee",
+       "min": 10
+      },
+      {
+       "text": "Écoute : « Samedi au café »",
+       "href": "#/ecoute/cafe",
+       "min": 10
+      },
+      {
+       "text": "Révision du jour (vocabulaire)",
+       "href": "#/vocabulaire",
+       "min": 5
+      },
+      {
+       "text": "Lettres : 1 séance au choix",
+       "href": "#/lettres",
+       "min": 5
+      }
+     ]
+    },
+    {
+     "title": "Questions utiles",
+     "tasks": [
+      {
+       "text": "Phrases « Questions utiles » : mode « Je traduis »",
+       "href": "#/phrases/questions",
+       "min": 10
+      },
+      {
+       "text": "Dialogue « Au magasin » : jouez le vendeur",
+       "href": "#/phrases/dialogue/magasin",
+       "min": 10
+      },
+      {
+       "text": "Révision du jour (vocabulaire)",
+       "href": "#/vocabulaire",
+       "min": 5
+      }
+     ]
+    },
+    {
+     "title": "Bilan courses",
+     "tasks": [
+      {
+       "text": "Dialogue « Au magasin » : sans la traduction",
+       "href": "#/phrases/dialogue/magasin",
+       "min": 10
+      },
+      {
+       "text": "Grammaire : refaire « Le pluriel »",
+       "href": "#/grammaire/pluriel",
+       "min": 10
+      },
+      {
+       "text": "Révision du jour (vocabulaire)",
+       "href": "#/vocabulaire",
+       "min": 5
+      },
+      {
+       "text": "Lettres : 1 séance au choix",
+       "href": "#/lettres",
+       "min": 5
+      }
+     ]
+    },
+    {
+     "title": "Révision de la semaine",
+     "tasks": [
+      {
+       "text": "Révision du jour (vocabulaire)",
+       "href": "#/vocabulaire",
+       "min": 5
+      },
+      {
+       "text": "« Nombres à l'oreille » : 1 séance",
+       "href": "#/vocabulaire/nombres",
+       "min": 5
+      },
+      {
+       "text": "Dialogue « Au café » ou « Au magasin »",
+       "href": "#/phrases/dialogue/cafe",
+       "min": 10
+      },
+      {
+       "text": "Dictée : mots courts",
+       "href": "#/ecriture?vue=dictee",
+       "min": 5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "week": 10,
+   "title": "Le temps et les jours",
+   "goal": "Dire quel jour on est, parler du temps qu'il fait et de son emploi du temps.",
+   "days": [
+    {
+     "title": "Les jours",
+     "tasks": [
+      {
+       "text": "Vocabulaire « Le temps » : écouter, puis cartes",
+       "href": "#/vocabulaire/temps",
+       "min": 15
+      },
+      {
+       "text": "Lettres : 1 séance",
+       "href": "#/lettres",
+       "min": 5
+      },
+      {
+       "text": "Révision du jour (vocabulaire)",
+       "href": "#/vocabulaire",
+       "min": 5
+      }
+     ]
+    },
+    {
+     "title": "Aujourd'hui, demain",
+     "tasks": [
+      {
+       "text": "Vocabulaire « Le temps » : cartes",
+       "href": "#/vocabulaire/temps",
+       "min": 10
+      },
+      {
+       "text": "Écoute : « Ma journée »",
+       "href": "#/ecoute/journee",
+       "min": 10
+      },
+      {
+       "text": "Révision du jour (vocabulaire)",
+       "href": "#/vocabulaire",
+       "min": 5
+      },
+      {
+       "text": "Lettres : 1 séance au choix",
+       "href": "#/lettres",
+       "min": 5
+      }
+     ]
+    },
+    {
+     "title": "Le dimanche",
+     "tasks": [
+      {
+       "text": "Écoute : « Un dimanche d'hiver »",
+       "href": "#/ecoute/dimanche",
+       "min": 10
+      },
+      {
+       "text": "Dictée : thème « Le temps »",
+       "href": "#/ecriture?vue=dictee",
+       "min": 10
+      },
+      {
+       "text": "Révision du jour (vocabulaire)",
+       "href": "#/vocabulaire",
+       "min": 5
+      }
+     ]
+    },
+    {
+     "title": "Raconter sa journée",
+     "tasks": [
+      {
+       "text": "Dites à voix haute votre journée : le matin…, le soir…",
+       "href": "#/ecoute/journee",
+       "min": 10
+      },
+      {
+       "text": "Grammaire : refaire « Les verbes au présent »",
+       "href": "#/grammaire/present",
+       "min": 10
+      },
+      {
+       "text": "Révision du jour (vocabulaire)",
+       "href": "#/vocabulaire",
+       "min": 5
+      },
+      {
+       "text": "Lettres : 1 séance au choix",
+       "href": "#/lettres",
+       "min": 5
+      }
+     ]
+    },
+    {
+     "title": "Le temps qu'il fait",
+     "tasks": [
+      {
+       "text": "Écoute : « Un dimanche d'hiver » à vitesse 1,0×",
+       "href": "#/ecoute/dimanche",
+       "min": 10
+      },
+      {
+       "text": "Vocabulaire « Le temps » : cartes français → russe",
+       "href": "#/vocabulaire/temps",
+       "min": 10
+      },
+      {
+       "text": "Révision du jour (vocabulaire)",
+       "href": "#/vocabulaire",
+       "min": 5
+      }
+     ]
+    },
+    {
+     "title": "Bilan",
+     "tasks": [
+      {
+       "text": "Grammaire : refaire « Dire non »",
+       "href": "#/grammaire/negation",
+       "min": 10
+      },
+      {
+       "text": "Dialogue « Faire connaissance » : jouez les deux rôles",
+       "href": "#/phrases/dialogue/connaissance",
+       "min": 10
+      },
+      {
+       "text": "Révision du jour (vocabulaire)",
+       "href": "#/vocabulaire",
+       "min": 5
+      },
+      {
+       "text": "Lettres : 1 séance au choix",
+       "href": "#/lettres",
+       "min": 5
+      }
+     ]
+    },
+    {
+     "title": "Révision de la semaine",
+     "tasks": [
+      {
+       "text": "Révision du jour (vocabulaire)",
+       "href": "#/vocabulaire",
+       "min": 5
+      },
+      {
+       "text": "Écoute : 2 textes au choix",
+       "href": "#/ecoute",
+       "min": 10
+      },
+      {
+       "text": "Vocabulaire : un thème où vous avez des mots à revoir",
+       "href": "#/vocabulaire",
+       "min": 10
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "week": 11,
+   "title": "Mini-conversations (1)",
+   "goal": "Enchaîner présentation, questions et réponses sans lire.",
+   "days": [
+    {
+     "title": "Faire connaissance, sans filet",
+     "tasks": [
+      {
+       "text": "Dialogue « Faire connaissance » : jouez le rôle B sans regarder",
+       "href": "#/phrases/dialogue/connaissance",
+       "min": 15
+      },
+      {
+       "text": "Lettres : 1 séance",
+       "href": "#/lettres",
+       "min": 5
+      },
+      {
+       "text": "Révision du jour (vocabulaire)",
+       "href": "#/vocabulaire",
+       "min": 5
+      }
+     ]
+    },
+    {
+     "title": "Au café, sans filet",
+     "tasks": [
+      {
+       "text": "Dialogue « Au café » : jouez le client sans regarder",
+       "href": "#/phrases/dialogue/cafe",
+       "min": 15
+      },
+      {
+       "text": "Écoute : « Anna se présente » à vitesse 1,2×",
+       "href": "#/ecoute/anna",
+       "min": 5
+      },
+      {
+       "text": "Révision du jour (vocabulaire)",
+       "href": "#/vocabulaire",
+       "min": 5
+      },
+      {
+       "text": "Lettres : 1 séance au choix",
+       "href": "#/lettres",
+       "min": 5
+      }
+     ]
+    },
+    {
+     "title": "Questions et réponses",
+     "tasks": [
+      {
+       "text": "Phrases « Questions utiles » : répondez à chaque question à voix haute, pour vous",
+       "href": "#/phrases/questions",
+       "min": 15
+      },
+      {
+       "text": "Grammaire : la fiche où votre score est le plus bas",
+       "href": "#/grammaire",
+       "min": 5
+      },
+      {
+       "text": "Révision du jour (vocabulaire)",
+       "href": "#/vocabulaire",
+       "min": 5
+      }
+     ]
+    },
+    {
+     "title": "En ville, sans filet",
+     "tasks": [
+      {
+       "text": "Dialogue « Demander son chemin » sans regarder",
+       "href": "#/phrases/dialogue/chemin",
+       "min": 15
+      },
+      {
+       "text": "Dictée : thème au choix",
+       "href": "#/ecriture?vue=dictee",
+       "min": 5
+      },
+      {
+       "text": "Révision du jour (vocabulaire)",
+       "href": "#/vocabulaire",
+       "min": 5
+      },
+      {
+       "text": "Lettres : 1 séance au choix",
+       "href": "#/lettres",
+       "min": 5
+      }
+     ]
+    },
+    {
+     "title": "Au magasin, sans filet",
+     "tasks": [
+      {
+       "text": "Dialogue « Au magasin » sans regarder",
+       "href": "#/phrases/dialogue/magasin",
+       "min": 15
+      },
+      {
+       "text": "« Nombres à l'oreille » : 1 séance",
+       "href": "#/vocabulaire/nombres",
+       "min": 5
+      },
+      {
+       "text": "Révision du jour (vocabulaire)",
+       "href": "#/vocabulaire",
+       "min": 5
+      }
+     ]
+    },
+    {
+     "title": "Ma présentation complète",
+     "tasks": [
+      {
+       "text": "Présentez-vous 1 minute à voix haute : prénom, âge, ville, famille, études, goûts",
+       "href": "#/phrases/presentation",
+       "min": 10
+      },
+      {
+       "text": "Écoute : « Pierre se présente » à vitesse 1,2×",
+       "href": "#/ecoute/pierre",
+       "min": 10
+      },
+      {
+       "text": "Révision du jour (vocabulaire)",
+       "href": "#/vocabulaire",
+       "min": 5
+      },
+      {
+       "text": "Lettres : 1 séance au choix",
+       "href": "#/lettres",
+       "min": 5
+      }
+     ]
+    },
+    {
+     "title": "Révision de la semaine",
+     "tasks": [
+      {
+       "text": "Révision du jour (vocabulaire)",
+       "href": "#/vocabulaire",
+       "min": 5
+      },
+      {
+       "text": "Écoute : 2 textes à vitesse 1,0× ou plus",
+       "href": "#/ecoute",
+       "min": 10
+      },
+      {
+       "text": "Dialogue au choix, l'autre rôle",
+       "href": "#/phrases",
+       "min": 10
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "week": 12,
+   "title": "Mini-conversations (2) et bilan",
+   "goal": "Tenir une conversation simple de 2-3 minutes : l'objectif des 3 mois !",
+   "days": [
+    {
+     "title": "Révisions ciblées",
+     "tasks": [
+      {
+       "text": "Vocabulaire : un thème où vous avez des mots à revoir",
+       "href": "#/vocabulaire",
+       "min": 15
+      },
+      {
+       "text": "Lettres : 1 séance",
+       "href": "#/lettres",
+       "min": 5
+      },
+      {
+       "text": "Révision du jour (vocabulaire)",
+       "href": "#/vocabulaire",
+       "min": 5
+      }
+     ]
+    },
+    {
+     "title": "Toute la grammaire",
+     "tasks": [
+      {
+       "text": "Grammaire : refaire 2 fiches au choix",
+       "href": "#/grammaire",
+       "min": 15
+      },
+      {
+       "text": "Phrases « Survie » : mode « Je traduis »",
+       "href": "#/phrases/survie",
+       "min": 5
+      },
+      {
+       "text": "Révision du jour (vocabulaire)",
+       "href": "#/vocabulaire",
+       "min": 5
+      },
+      {
+       "text": "Lettres : 1 séance au choix",
+       "href": "#/lettres",
+       "min": 5
+      }
+     ]
+    },
+    {
+     "title": "Toute l'écoute",
+     "tasks": [
+      {
+       "text": "Écoute : tous les textes niveau 2 et 3 à vitesse 1,0×",
+       "href": "#/ecoute",
+       "min": 20
+      },
+      {
+       "text": "Révision du jour (vocabulaire)",
+       "href": "#/vocabulaire",
+       "min": 5
+      }
+     ]
+    },
+    {
+     "title": "Les quatre dialogues",
+     "tasks": [
+      {
+       "text": "Jouez les 4 dialogues, un rôle chacun, sans regarder la traduction",
+       "href": "#/phrases",
+       "min": 20
+      },
+      {
+       "text": "Révision du jour (vocabulaire)",
+       "href": "#/vocabulaire",
+       "min": 5
+      },
+      {
+       "text": "Lettres : 1 séance au choix",
+       "href": "#/lettres",
+       "min": 5
+      }
+     ]
+    },
+    {
+     "title": "Écrire",
+     "tasks": [
+      {
+       "text": "Dictée : 2 thèmes au choix",
+       "href": "#/ecriture?vue=dictee",
+       "min": 10
+      },
+      {
+       "text": "Vocabulaire : cartes français → russe, un thème au choix",
+       "href": "#/vocabulaire",
+       "min": 10
+      },
+      {
+       "text": "Révision du jour (vocabulaire)",
+       "href": "#/vocabulaire",
+       "min": 5
+      }
+     ]
+    },
+    {
+     "title": "Répétition générale",
+     "tasks": [
+      {
+       "text": "Présentez-vous 2 minutes sans notes, puis enchaînez sur le dialogue « Faire connaissance »",
+       "href": "#/phrases/dialogue/connaissance",
+       "min": 15
+      },
+      {
+       "text": "Regardez votre courbe de progrès",
+       "href": "#/progres",
+       "min": 5
+      },
+      {
+       "text": "Révision du jour (vocabulaire)",
+       "href": "#/vocabulaire",
+       "min": 5
+      },
+      {
+       "text": "Lettres : 1 séance au choix",
+       "href": "#/lettres",
+       "min": 5
+      }
+     ]
+    },
+    {
+     "title": "Révision de la semaine",
+     "tasks": [
+      {
+       "text": "🎓 Bilan final : présentez-vous à voix haute, puis jouez « Faire connaissance » et « Au café » sans aide. Bravo !",
+       "href": "#/phrases",
+       "min": 20
+      },
+      {
+       "text": "Exportez votre progression pour la garder",
+       "href": "#/reglages",
+       "min": 5
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

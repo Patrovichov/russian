@@ -15,7 +15,7 @@ J'ai rédigé le contenu russe avec soin : orthographe, accents toniques, traduc
 1. **йо́гурт** : l'accent sur la première syllabe est la norme classique, mais **йогу́рт** est aussi admis par les dictionnaires récents. Je n'ai gardé que la première forme.
 2. **Noms des lettres** : « эль » est parfois écrit « эл », et « эм / эн / эс / эф » sont les formes standard. Ces noms ne sont pas prononcés par le site (ils sont seulement affichés).
 3. **Щ décrit comme « ch long et doux »** : c'est la prononciation moscovite moderne. La transcription française traditionnelle « chtch » correspond à une prononciation ancienne ou régionale. J'indique les deux.
-4. **Prononciation des MP3 et de la synthèse vocale** : le texte est envoyé **sans** marque d'accent, car beaucoup de moteurs la lisent mal ou l'ignorent. La voix place donc l'accent d'après son dictionnaire. C'est fiable pour les mots courants du site, mais un **homographe** (ex. за́мок « château » / замо́к « cadenas ») pourrait être mal accentué. Il n'y en a aucun dans le contenu actuel ; à surveiller lors des ajouts.
+4. **Prononciation des MP3 et de la synthèse vocale** : le texte est envoyé **sans** marque d'accent, car beaucoup de moteurs la lisent mal ou l'ignorent. La voix place donc l'accent d'après son dictionnaire. C'est fiable pour les mots courants du site, mais un **homographe** (ex. за́мок « château » / замо́к « cadenas ») pourrait être mal accentué. Le mode écoute en contient deux : **сто́ит** (« coûte ») / стои́т (« se tient debout »), et **до́ма** (« à la maison ») / дома́ (« des maisons »). Le contexte aide la voix, mais **écoutez ces deux phrases** (textes « Samedi au café » et « Un dimanche d'hiver ») et signalez une mauvaise lecture.
 5. **Traductions de mots « faux amis »** : торт = gâteau (et non tarte), лимо́н = citron, но́мер = numéro **ou** chambre d'hôtel. Elles sont indiquées dans le champ `note` ou dans `accept`.
 6. **Paires minimales** de la section « Sons difficiles » (был/бил, брат/брать, мат/мать, у́гол/у́голь, лук/люк, нос/нёс, сел/съел) : je suis sûr de leur exactitude. Une relecture de la formulation des traductions françaises reste bienvenue.
 
@@ -27,6 +27,14 @@ J'ai rédigé le contenu russe avec soin : orthographe, accents toniques, traduc
 10. **Prononciations signalées en note** : здра́вствуйте (le premier в est muet), пожа́луйста (« pajalousta »), ничего́ et сего́дня (г prononcé « v »), коне́чно (« kaniéchna »), по́здно (д muet). Elles correspondent à la norme courante. Certaines personnes prononcent коне́чно avec « tch ».
 11. **Genres** : ко́фе est masculin selon la norme, même si le neutre est toléré à l'oral. па́па et де́душка sont masculins.
 12. **Formes verbales** (я / ты) : vérifiées une par une. Attention aux déplacements d'accent signalés : учу́ / у́чишь, пишу́ / пи́шешь, могу́ / мо́жешь, смотрю́ / смо́тришь, люблю́ / лю́бишь, хочу́ / хо́чешь.
+
+## Grammaire, écoute et plan (modules 7 à 10)
+
+13. **Fiches de grammaire simplifiées** : les règles sont volontairement incomplètes, pour débuter. Par exemple : le pluriel (exceptions comme го́род → города́ non mentionnées), во devant « certains groupes de consonnes » (во Фра́нции), le prépositionnel limité à -е et -ии, et l'accusatif limité aux noms de choses masculins (les noms de personnes masculins changent : Я люблю́ бра́та, ce n'est pas encore vu).
+14. **Mauvaises réponses des exercices** : les options fausses sont parfois des formes qui **n'existent pas** (кни́гы, кафу́, кафе́е, ма́ми). C'est voulu, pour faire réfléchir à la règle. Elles portent un accent seulement pour satisfaire le validateur.
+15. **учи́тельница** est traduite par « professeure » : c'est une enseignante d'école. À l'université on dit преподава́тельница.
+16. **« Днём я обе́даю »** : обе́дать = prendre le repas de midi (le « déjeuner » français). днём = « dans la journée », traduit ici par « à midi ».
+17. **Durées du plan** : les minutes indiquées pour chaque tâche sont des estimations pour un débutant. Le plan est un guide : on peut avancer plus vite ou plus lentement.
 
 ## Limites techniques à connaître
 

@@ -19,6 +19,10 @@ const ROUTES = {
   ecriture: () => import('./modules/writing.js'),
   vocabulaire: () => import('./modules/vocab.js'),
   phrases: () => import('./modules/phrases.js'),
+  grammaire: () => import('./modules/grammar.js'),
+  ecoute: () => import('./modules/listening.js'),
+  plan: () => import('./modules/plan.js'),
+  progres: () => import('./modules/progress.js'),
   reglages: () => import('./modules/settings.js'),
 };
 
@@ -77,11 +81,16 @@ function renderBanner(info) {
 onAudioChange(renderBanner);
 initAudio({ preferredURI: store.get().settings.voiceURI });
 
-/* ---------- Menu « Plus » (mobile) ---------- */
+/* ---------- Menu « Plus » ---------- */
 const moreBtn = document.getElementById('more-btn');
 const morePanel = document.getElementById('more-panel');
 function setMore(open) {
   morePanel.hidden = !open;
+  // Ordinateur : le menu s'ouvre juste sous le bouton « Plus ».
+  if (open && matchMedia('(min-width: 760px)').matches) {
+    const r = moreBtn.getBoundingClientRect();
+    morePanel.style.left = `${Math.min(r.left, innerWidth - morePanel.offsetWidth - 8)}px`;
+  } else morePanel.style.left = '';
   moreBtn.setAttribute('aria-expanded', String(open));
 }
 moreBtn.addEventListener('click', (e) => {
@@ -90,6 +99,9 @@ moreBtn.addEventListener('click', (e) => {
 });
 document.addEventListener('click', (e) => {
   if (!morePanel.hidden && !morePanel.contains(e.target)) setMore(false);
+});
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && !morePanel.hidden) { setMore(false); moreBtn.focus(); }
 });
 
 /* ---------- Routeur ---------- */

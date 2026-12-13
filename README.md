@@ -17,7 +17,10 @@ Aucun serveur ni base de données : HTML, CSS et JavaScript « vanilla » (modul
 | 4. Écriture : copie guidée sur canvas (doigt / souris) avec évaluation du tracé, dictée avec clavier cyrillique | ✅ |
 | 5. Vocabulaire : 8 thèmes (≈ 200 mots), cartes mémoire dans les deux sens, révision du jour, nombres à l'oreille | ✅ |
 | 6. Phrases (présentation, questions, survie) et 4 dialogues : audio à 2 voix, jeu de rôle, « répète après moi » | ✅ |
-| 7 à 10 : grammaire, mode écoute, plan de 12 semaines, suivi détaillé | ⏳ à venir |
+| 7. Grammaire minimale : 9 fiches sans jargon (être, genres, âge, « j'ai », négation, pluriel, présent, lieu, objet) + exercices | ✅ |
+| 8. Écoute : 7 mini-textes, lecture phrase par phrase ou en continu, vitesse de 0,5× à 1,2×, questions de compréhension | ✅ |
+| 9. Plan de 12 semaines jour par jour (20-30 min), page « Aujourd'hui » avec cases à cocher, avance / retard | ✅ |
+| 10. Progrès : série actuelle et record, courbe des éléments acquis, activité, progression par module, mots acquis / à revoir | ✅ |
 
 ## Lancer le site en local
 
@@ -130,6 +133,35 @@ Pour un nouveau thème, copiez un fichier existant, changez son `id` (identique 
 - Phrases : `data/phrases.json`, par sections, avec `{ "ru", "fr", "note" }`.
 - Dialogues : `data/dialogues.json`. Chaque dialogue a des rôles (`A`, `B`… avec `name`, `ru` et `voice`, qui vaut `m` ou `f`) et des répliques `{ "who": "A", "ru": "…", "fr": "…" }`.
 
+### Ajouter une fiche de grammaire
+
+Dans `data/grammar.json`, une fiche contient `id`, `title`, `emoji`, `summary`, `explain` (paragraphes courts), `examples` (`{ "ru", "fr" }`), un `table` facultatif (`headers`, `rows`) et des `exercises` de deux types :
+
+```json
+{ "type": "gap", "ru": "___ брат", "fr": "mon frère", "options": ["мой", "моя́", "моё"], "answer": "мой", "hint": "facultatif" }
+{ "type": "choose", "fr": "Je suis français.", "options": ["Я францу́з.", "Я есть францу́з."], "answer": "Я францу́з." }
+```
+
+`answer` doit être l'une des `options` (le validateur le vérifie).
+
+### Ajouter un texte d'écoute
+
+Dans `data/listening.json` : `id`, `title`, `emoji`, `level` (1 à 3), `sentences` (`{ "ru", "fr" }`, lues une par une), `glossary` facultatif et `questions` en français (`{ "q", "options", "answer" }`).
+
+### Modifier le plan de 12 semaines
+
+`data/plan.json` contient 12 semaines de 7 jours. Chaque jour a un `title` et des `tasks` :
+
+```json
+{ "text": "Quiz « J'entends → je choisis la lettre »", "href": "#/lettres?groupe=fausses&mode=audio", "min": 5 }
+```
+
+Les liens peuvent viser directement un exercice : `#/lettres?mode=audio|visual|match&groupe=amies|fausses|nouvelles`, `#/lecture?niveau=2`, `#/ecriture?vue=dictee`, `#/vocabulaire/famille`, `#/phrases/presentation`, `#/phrases/dialogue/cafe`, `#/grammaire/age`, `#/ecoute/anna`. Le validateur vérifie que chaque lien mène à une page qui existe.
+
+Les cases cochées sont enregistrées sous la clé « semaine-jour-numéro de tâche » : si vous changez l'ordre des tâches d'un jour déjà commencé, ses coches se décalent.
+
+Le jour proposé sur la page « Aujourd'hui » est le premier jour du plan qui n'est pas entièrement coché. On avance donc à son rythme, et le site indique l'avance ou le retard par rapport au calendrier. La date de début se change dans « Plan ».
+
 ### Toujours valider après une modification
 
 ```bash
@@ -179,8 +211,12 @@ js/core/
   trace.js              évaluation d'un tracé de lettre (couverture + précision)
   speech.js             reconnaissance vocale (« répète après moi »)
   ui.js                 création d'éléments, boutons « écouter », modale, toast
+  plan.js               plan de 12 semaines : jour à faire, avance / retard
+  stats.js              statistiques de la page Progrès (courbe, activité, totaux)
+  chart.js              graphiques SVG faits main (courbe, colonnes, infobulles)
   dates.js, data.js     dates locales, chargement des JSON
-js/modules/             une page = un module (home, alphabet, letters-quiz, reading, writing, vocab, phrases, settings)
+js/modules/             une page = un module (home = Aujourd'hui, alphabet, letters-quiz, reading,
+                        writing, vocab, phrases, grammar, listening, plan, progress, settings)
 data/                   contenu (JSON) ; data/vocab/ = un fichier par thème
 audio/                  MP3 générés et manifest.json
 tools/                  generate_audio.py, validate_data.mjs
@@ -189,8 +225,9 @@ tests/unit, tests/e2e   tests
 
 ### Ajouter une page
 
-1. Créez `js/modules/ma-page.js`, qui exporte `{ title, render(container, { store, params }) }`. `render` peut renvoyer une fonction de nettoyage.
+1. Créez `js/modules/ma-page.js`, qui exporte `{ title, render(container, { store, params, rest }) }` (`rest` = morceaux d'adresse après le nom de la page, ex. `#/grammaire/age` → `['age']`). `render` peut renvoyer une fonction de nettoyage.
 2. Ajoutez une ligne à `ROUTES` dans `js/app.js`, et un lien dans la navigation de `index.html`.
+3. Si le plan (`data/plan.json`) doit pouvoir y renvoyer, ajoutez aussi son nom à `ROUTES` dans `tools/validate_data.mjs`.
 
 ### Répétition espacée (Leitner)
 

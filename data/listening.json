@@ -1,0 +1,161 @@
+{
+  "_doc": "Mini-textes pour le mode écoute, du plus simple au plus long. Chaque texte : id, title, emoji, level (1-3), sentences [{ru, fr}] (lues une par une), glossary [{ru, fr}] (mots nouveaux, facultatif), questions [{q, options, answer}] en français (answer = une des options).",
+  "texts": [
+    {
+      "id": "anna",
+      "title": "Anna se présente",
+      "emoji": "👩",
+      "level": 1,
+      "sentences": [
+        { "ru": "Приве́т! Меня́ зову́т А́нна.", "fr": "Salut ! Je m'appelle Anna." },
+        { "ru": "Я из Росси́и, из Москвы́.", "fr": "Je viens de Russie, de Moscou." },
+        { "ru": "Мне два́дцать два го́да.", "fr": "J'ai vingt-deux ans." },
+        { "ru": "Я студе́нтка. Я изуча́ю медици́ну.", "fr": "Je suis étudiante. J'étudie la médecine." },
+        { "ru": "Я люблю́ му́зыку и кино́.", "fr": "J'aime la musique et le cinéma." }
+      ],
+      "glossary": [
+        { "ru": "медици́на", "fr": "médecine" },
+        { "ru": "и", "fr": "et" }
+      ],
+      "questions": [
+        { "q": "Comment s'appelle-t-elle ?", "options": ["Anna", "Irina", "Olga"], "answer": "Anna" },
+        { "q": "D'où vient-elle ?", "options": ["De Moscou", "De Saint-Pétersbourg", "De Paris"], "answer": "De Moscou" },
+        { "q": "Quel âge a-t-elle ?", "options": ["22 ans", "20 ans", "32 ans"], "answer": "22 ans" },
+        { "q": "Qu'étudie-t-elle ?", "options": ["La médecine", "La physique", "La musique"], "answer": "La médecine" }
+      ]
+    },
+    {
+      "id": "pierre",
+      "title": "Pierre se présente",
+      "emoji": "👨",
+      "level": 1,
+      "sentences": [
+        { "ru": "Здра́вствуйте! Меня́ зову́т Пьер.", "fr": "Bonjour ! Je m'appelle Pierre." },
+        { "ru": "Я францу́з. Я живу́ в Пари́же.", "fr": "Je suis français. J'habite à Paris." },
+        { "ru": "Я инжене́р.", "fr": "Je suis ingénieur." },
+        { "ru": "Я немно́го говорю́ по-ру́сски.", "fr": "Je parle un peu russe." },
+        { "ru": "У меня́ есть сестра́. Её зову́т Мари́.", "fr": "J'ai une sœur. Elle s'appelle Marie." }
+      ],
+      "glossary": [
+        { "ru": "её зову́т", "fr": "elle s'appelle (« on l'appelle »)" }
+      ],
+      "questions": [
+        { "q": "Où habite Pierre ?", "options": ["À Paris", "À Lyon", "À Moscou"], "answer": "À Paris" },
+        { "q": "Quel est son métier ?", "options": ["Ingénieur", "Médecin", "Étudiant"], "answer": "Ingénieur" },
+        { "q": "Parle-t-il russe ?", "options": ["Un peu", "Très bien", "Pas du tout"], "answer": "Un peu" },
+        { "q": "Qui est Marie ?", "options": ["Sa sœur", "Sa mère", "Son amie"], "answer": "Sa sœur" }
+      ]
+    },
+    {
+      "id": "famille",
+      "title": "Ma famille",
+      "emoji": "👨‍👩‍👦",
+      "level": 1,
+      "sentences": [
+        { "ru": "Э́то моя́ семья́.", "fr": "Voici ma famille." },
+        { "ru": "Э́то мой па́па. Его́ зову́т Ива́н. Он врач.", "fr": "Voici mon papa. Il s'appelle Ivan. Il est médecin." },
+        { "ru": "Э́то моя́ ма́ма. Её зову́т О́льга. Она́ учи́тельница.", "fr": "Voici ma maman. Elle s'appelle Olga. Elle est professeure." },
+        { "ru": "У меня́ есть брат. Ему́ де́сять лет.", "fr": "J'ai un frère. Il a dix ans." }
+      ],
+      "glossary": [
+        { "ru": "его́ зову́т", "fr": "il s'appelle (le г se dit « v » : « yivo »)" },
+        { "ru": "учи́тельница", "fr": "professeure (école)" },
+        { "ru": "ему́", "fr": "à lui (pour l'âge : ему́ де́сять лет = il a dix ans)" }
+      ],
+      "questions": [
+        { "q": "Quel est le métier du père ?", "options": ["Médecin", "Professeur", "Ingénieur"], "answer": "Médecin" },
+        { "q": "Comment s'appelle la mère ?", "options": ["Olga", "Anna", "Irina"], "answer": "Olga" },
+        { "q": "Quel âge a le frère ?", "options": ["10 ans", "12 ans", "20 ans"], "answer": "10 ans" }
+      ]
+    },
+    {
+      "id": "cafe",
+      "title": "Samedi au café",
+      "emoji": "☕",
+      "level": 2,
+      "sentences": [
+        { "ru": "Сего́дня суббо́та.", "fr": "Aujourd'hui, c'est samedi." },
+        { "ru": "Я в кафе́.", "fr": "Je suis au café." },
+        { "ru": "Я пью ко́фе с молоко́м и ем пиро́жное.", "fr": "Je bois un café au lait et je mange une pâtisserie." },
+        { "ru": "Ко́фе сто́ит сто рубле́й.", "fr": "Le café coûte cent roubles." },
+        { "ru": "Пиро́жное сто́ит две́сти рубле́й.", "fr": "La pâtisserie coûte deux cents roubles." }
+      ],
+      "glossary": [
+        { "ru": "с молоко́м", "fr": "avec du lait" },
+        { "ru": "пиро́жное", "fr": "pâtisserie, gâteau individuel" },
+        { "ru": "сто́ит", "fr": "coûte" }
+      ],
+      "questions": [
+        { "q": "Quel jour sommes-nous ?", "options": ["Samedi", "Dimanche", "Lundi"], "answer": "Samedi" },
+        { "q": "Que boit la personne ?", "options": ["Un café au lait", "Un thé au citron", "Un jus"], "answer": "Un café au lait" },
+        { "q": "Combien coûte le café ?", "options": ["100 roubles", "200 roubles", "300 roubles"], "answer": "100 roubles" }
+      ]
+    },
+    {
+      "id": "journee",
+      "title": "Ma journée",
+      "emoji": "🕒",
+      "level": 2,
+      "sentences": [
+        { "ru": "У́тром я за́втракаю и пью чай.", "fr": "Le matin, je prends mon petit-déjeuner et je bois du thé." },
+        { "ru": "Пото́м я иду́ в университе́т.", "fr": "Ensuite, je vais à l'université." },
+        { "ru": "Днём я обе́даю в кафе́.", "fr": "À midi, je déjeune au café." },
+        { "ru": "Ве́чером я чита́ю и слу́шаю му́зыку.", "fr": "Le soir, je lis et j'écoute de la musique." }
+      ],
+      "glossary": [
+        { "ru": "у́тром", "fr": "le matin" },
+        { "ru": "за́втракать", "fr": "prendre le petit-déjeuner" },
+        { "ru": "днём", "fr": "dans la journée, à midi" },
+        { "ru": "обе́дать", "fr": "déjeuner" },
+        { "ru": "ве́чером", "fr": "le soir" }
+      ],
+      "questions": [
+        { "q": "Que boit-il le matin ?", "options": ["Du thé", "Du café", "Du lait"], "answer": "Du thé" },
+        { "q": "Où déjeune-t-il ?", "options": ["Au café", "À la maison", "À l'université"], "answer": "Au café" },
+        { "q": "Que fait-il le soir ?", "options": ["Il lit et écoute de la musique", "Il regarde un film", "Il travaille"], "answer": "Il lit et écoute de la musique" }
+      ]
+    },
+    {
+      "id": "chemin",
+      "title": "Où est la pharmacie ?",
+      "emoji": "🧭",
+      "level": 2,
+      "sentences": [
+        { "ru": "Извини́те, где апте́ка?", "fr": "Excusez-moi, où est la pharmacie ?" },
+        { "ru": "Апте́ка недалеко́.", "fr": "La pharmacie n'est pas loin." },
+        { "ru": "Иди́те пря́мо, пото́м нале́во.", "fr": "Allez tout droit, puis à gauche." },
+        { "ru": "Апте́ка спра́ва, ря́дом с магази́ном.", "fr": "La pharmacie est à droite, à côté du magasin." }
+      ],
+      "glossary": [
+        { "ru": "ря́дом с", "fr": "à côté de" }
+      ],
+      "questions": [
+        { "q": "La pharmacie est-elle loin ?", "options": ["Non, pas loin", "Oui, très loin", "On ne sait pas"], "answer": "Non, pas loin" },
+        { "q": "Quel chemin faut-il prendre ?", "options": ["Tout droit, puis à gauche", "Tout droit, puis à droite", "À gauche, puis tout droit"], "answer": "Tout droit, puis à gauche" },
+        { "q": "À côté de quoi est la pharmacie ?", "options": ["Du magasin", "De la banque", "Du métro"], "answer": "Du magasin" }
+      ]
+    },
+    {
+      "id": "dimanche",
+      "title": "Un dimanche d'hiver",
+      "emoji": "❄️",
+      "level": 3,
+      "sentences": [
+        { "ru": "Сего́дня воскресе́нье.", "fr": "Aujourd'hui, c'est dimanche." },
+        { "ru": "На у́лице хо́лодно, ми́нус пять. Зима́!", "fr": "Dehors, il fait froid, moins cinq. C'est l'hiver !" },
+        { "ru": "Я до́ма. Я пью чай и смотрю́ фильм.", "fr": "Je suis à la maison. Je bois du thé et je regarde un film." },
+        { "ru": "За́втра понеде́льник, и я рабо́таю.", "fr": "Demain, c'est lundi, et je travaille." }
+      ],
+      "glossary": [
+        { "ru": "на у́лице", "fr": "dehors (« dans la rue »)" },
+        { "ru": "до́ма", "fr": "à la maison" }
+      ],
+      "questions": [
+        { "q": "Quel jour sommes-nous ?", "options": ["Dimanche", "Samedi", "Lundi"], "answer": "Dimanche" },
+        { "q": "Quel temps fait-il ?", "options": ["Il fait froid", "Il fait chaud", "Il pleut"], "answer": "Il fait froid" },
+        { "q": "Quelle température fait-il ?", "options": ["Moins cinq", "Plus cinq", "Moins quinze"], "answer": "Moins cinq" },
+        { "q": "Que fait la personne demain ?", "options": ["Elle travaille", "Elle va au café", "Elle se repose"], "answer": "Elle travaille" }
+      ]
+    }
+  ]
+}

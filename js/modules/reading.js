@@ -19,7 +19,7 @@ const FREE_TEXT_FROM_LEVEL = 3;
 
 export default {
   title: 'Lecture de mots',
-  async render(view, { store }) {
+  async render(view, { store, params }) {
     const { words, levels } = await loadData('words-international');
     const id = (w) => `W:${w.ru}`;
     const ofLevel = (lv) => words.filter((w) => w.level === lv);
@@ -196,7 +196,9 @@ export default {
       );
     }
 
-    renderMenu();
+    // ?niveau=N lance directement une séance de ce niveau (liens du plan).
+    if (levels.some((lv) => String(lv.level) === params.niveau)) startSession(Number(params.niveau));
+    else renderMenu();
     return () => document.removeEventListener('keydown', keyHandler);
   },
 };

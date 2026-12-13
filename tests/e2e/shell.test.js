@@ -10,7 +10,7 @@ after(() => server.close());
 test('accueil, navigation et thème', async () => {
   const { browser, page, errors } = await launch();
   await page.goto(server.url);
-  await page.waitForSelector('#next-step');
+  await page.waitForSelector('.day-card');
   assert.match(await page.textContent('h1'), /Приве́т/);
   assert.match(await page.textContent('#streak'), /0/);
   // Bascule de thème, persistée après rechargement.
@@ -19,7 +19,7 @@ test('accueil, navigation et thème', async () => {
   const afterTheme = await page.evaluate(() => document.documentElement.dataset.theme);
   assert.ok(['light', 'dark'].includes(afterTheme) && afterTheme !== before);
   await page.reload();
-  await page.waitForSelector('#next-step');
+  await page.waitForSelector('.day-card');
   assert.equal(await page.evaluate(() => document.documentElement.dataset.theme), afterTheme);
   assert.equal(await page.isHidden('#audio-banner'), true, 'pas de bandeau quand une voix russe existe');
   assert.deepEqual(errors, []);

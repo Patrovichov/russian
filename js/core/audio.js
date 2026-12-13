@@ -199,11 +199,15 @@ export function stop() {
 /**
  * Prononce un texte russe.
  * @param {string} text texte (les accents toniques sont retirés automatiquement)
- * @param {object} opts { slow: boolean, voice: 'm'|'f' (personnage de dialogue, facultatif) }
+ * @param {object} opts { slow: boolean, voice: 'm'|'f' (personnage de dialogue, facultatif),
+ *                       rate: vitesse relative (1 = normale, 0.5 = moitié) — prioritaire sur slow }
  * @returns {Promise<'mp3'|'tts'|'none'>} la source utilisée, résolue à la fin de la lecture
  */
 export function speak(text, opts = {}) {
   const speed = opts.slow ? 'slow' : 'normal';
+  // Vitesse relative libre (curseur du mode écoute) ou vitesse « normal / lent ».
+  const ttsRate = opts.rate ? RATES.normal * opts.rate : RATES[speed];
+  const mp3Rate = opts.rate ? MP3_RATES.normal * opts.rate : MP3_RATES[speed];
   const key = audioKey(text);
   stop();
 
@@ -213,19 +217,19 @@ export function speak(text, opts = {}) {
   if (file) {
     return new Promise((resolve) => {
       const audio = new Audio(`audio/${file}`);
-      audio.playbackRate = MP3_RATES[speed];
+      audio.playbackRate = mp3Rate;
       audio.preservesPitch = true;
       state.current = audio;
       audio.onended = () => resolve('mp3');
-      audio.onerror = () => resolve(speakTTS(key, speed, opts.voice)); // fichier absent → synthèse
-      audio.play().catch(() => resolve(speakTTS(key, speed, opts.voice)));
+      audio.onerror = () => resolve(speakTTS(key, ttsRate, opts.voice)); // fichier absent → synthèse
+      audio.play().catch(() => resolve(speakTTS(key, ttsRate, opts.voice)));
     });
   }
   // 2) Synthèse vocale.
-  return speakTTS(key, speed, opts.voice);
+  return speakTTS(key, ttsRate, opts.voice);
 }
 
-function speakTTS(text, speed, gender) {
+function speakTTS(text, rate, gender) {
   const synth = globalThis.speechSynthesis;
   if (!synth || state.status !== 'ok') {
     emit(); // l'interface rappellera qu'il manque une voix
@@ -240,7 +244,7 @@ function speakTTS(text, speed, gender) {
     u.lang = voice?.lang || 'ru-RU';
     if (voice) u.voice = voice;
     u.pitch = pitch;
-    u.rate = RATES[speed];
+    u.rate = rate;
     u.onend = () => resolve('tts');
     u.onerror = () => resolve('tts');
     state.current = u; // garder une référence évite un bug de Chrome (lecture coupée)

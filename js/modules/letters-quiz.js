@@ -24,11 +24,12 @@ const MODES = {
 
 export default {
   title: 'Entraînement aux lettres',
-  async render(view, { store }) {
+  async render(view, { store, params }) {
     const { letters, groups } = await loadData('alphabet');
     const byUpper = Object.fromEntries(letters.map((l) => [l.upper, l]));
     const id = (l) => `L:${l.upper}`;
-    let set = 'toutes';
+    // ?groupe=amies|fausses|nouvelles présélectionne un groupe (liens du plan).
+    let set = groups.some((g) => g.id === params.groupe) ? params.groupe : 'toutes';
     let onKey = null; // raccourcis clavier de la question en cours
 
     const keyHandler = (e) => onKey && onKey(e);
@@ -239,7 +240,9 @@ export default {
       );
     }
 
-    renderMenu();
+    // ?mode=audio|visual|match lance directement l'exercice (liens du plan).
+    if (MODES[params.mode]) startSession(params.mode);
+    else renderMenu();
     return () => document.removeEventListener('keydown', keyHandler);
   },
 };
