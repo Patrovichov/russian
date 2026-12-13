@@ -37,6 +37,8 @@ VOICES = {
     "svetlana": "ru-RU-SvetlanaNeural",
     "dmitry": "ru-RU-DmitryNeural",
 }
+# Voix des personnages de dialogue (champ roles.*.voice de data/dialogues.json).
+GENDER_VOICES = {"f": VOICES["svetlana"], "m": VOICES["dmitry"]}
 RU_KEYS = {"ru", "word"}  # mêmes champs que tools/validate_data.mjs
 
 
@@ -54,6 +56,8 @@ def collect_texts() -> list[str]:
             for k, v in node.items():
                 if k in RU_KEYS and isinstance(v, str):
                     found.add(audio_key(v))
+                elif k == "forms" and isinstance(v, dict):  # formes verbales (я говорю́…)
+                    found.update(audio_key(f) for f in v.values())
                 else:
                     walk(v)
         elif isinstance(node, list):
@@ -65,12 +69,35 @@ def collect_texts() -> list[str]:
     # Sous-dossiers éventuels (ex. data/vocab/*.json)
     for f in sorted(DATA.glob("*/*.json")):
         walk(json.loads(f.read_text(encoding="utf-8")))
+    found.update(composed_numbers())
     return sorted(t for t in found if t)
+
+
+def composed_numbers() -> set[str]:
+    """Nombres 21-99 non listés tels quels (« двадцать один »), comme numberToRussian() du site."""
+    path = DATA / "vocab" / "nombres.json"
+    if not path.exists():
+        return set()
+    by_n = {w["n"]: audio_key(w["ru"]) for w in json.loads(path.read_text(encoding="utf-8"))["words"]}
+    return {f"{by_n[n // 10 * 10]} {by_n[n % 10]}" for n in range(21, 100) if n not in by_n and n % 10}
 
 
 def is_valid(path: Path) -> bool:
     """Un MP3 est valide s'il existe et n'est pas vide (une coupure réseau peut laisser un fichier vide)."""
     return path.exists() and path.stat().st_size > 0
+
+
+def collect_dialogue_lines() -> set[tuple[str, str]]:
+    """(genre, texte) de chaque réplique de dialogue, pour la voix du personnage."""
+    path = DATA / "dialogues.json"
+    if not path.exists():
+        return set()
+    out = set()
+    for d in json.loads(path.read_text(encoding="utf-8")).get("dialogues", []):
+        for line in d["lines"]:
+            gender = d["roles"][line["who"]]["voice"]
+            out.add((gender, audio_key(line["ru"])))
+    return out
 
 
 def file_name(text: str, voice: str) -> str:
@@ -113,14 +140,23 @@ async def main() -> int:
     voice = VOICES[args.voice]
     texts = collect_texts()
     AUDIO.mkdir(exist_ok=True)
-    plan = {t: file_name(t, voice) for t in texts}
-    todo = [t for t, f in plan.items() if args.force or not is_valid(AUDIO / f)]
+    # plan : clé du manifeste → (texte, voix, fichier).
+    # Clé « texte » = voix par défaut ; clé « m|texte » ou « f|texte » = voix d'un personnage.
+    plan = {t: (t, voice, file_name(t, voice)) for t in texts}
+    for gender, t in collect_dialogue_lines():
+        v = GENDER_VOICES[gender]
+        plan[f"{gender}|{t}"] = (t, v, file_name(t, v))  # même fichier si même voix
+    jobs = {}  # fichier → (texte, voix), sans doublon
+    for t, v, f in plan.values():
+        if args.force or not is_valid(AUDIO / f):
+            jobs[f] = (t, v)
+    todo = list(jobs.items())
 
-    print(f"{len(texts)} textes russes trouvés, {len(todo)} à générer avec {voice}.")
+    print(f"{len(texts)} textes russes trouvés ({len(plan)} entrées avec les voix des dialogues), {len(todo)} MP3 à générer.")
     if args.dry_run:
         try:
-            for t in todo:
-                print(f"  {plan[t]}  {t}")
+            for f, (t, v) in todo:
+                print(f"  {f}  [{v}]  {t}")
         except BrokenPipeError:  # sortie coupée (ex. « | head ») : pas une erreur
             pass
         return 0
@@ -132,11 +168,11 @@ async def main() -> int:
         return 1
 
     sem = asyncio.Semaphore(max(1, args.jobs))
-    results = await asyncio.gather(*(synthesize(t, voice, AUDIO / plan[t], sem) for t in todo))
+    results = await asyncio.gather(*(synthesize(t, v, AUDIO / f, sem) for f, (t, v) in todo))
     failed = len(results) - sum(results)
 
     # Le manifeste ne liste que les fichiers réellement présents.
-    files = {t: f for t, f in plan.items() if is_valid(AUDIO / f)}
+    files = {k: f for k, (_, _, f) in sorted(plan.items()) if is_valid(AUDIO / f)}
     manifest = {
         "_doc": "Généré par tools/generate_audio.py. files : texte russe SANS accent tonique → nom du fichier MP3 dans ce dossier.",
         "voice": voice,

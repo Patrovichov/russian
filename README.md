@@ -5,7 +5,7 @@ Objectif : en 12 semaines, savoir se présenter et tenir une conversation simple
 
 Aucun serveur ni base de données : HTML, CSS et JavaScript « vanilla » (modules ES), sans étape de compilation. La progression est enregistrée dans le navigateur (localStorage), avec export et import en JSON.
 
-## État actuel (MVP)
+## État actuel
 
 | Module | État |
 |---|---|
@@ -14,7 +14,10 @@ Aucun serveur ni base de données : HTML, CSS et JavaScript « vanilla » (modul
 | 3. Lecture de mots internationaux (4 niveaux, QCM puis réponse libre) | ✅ |
 | Audio (MP3 prioritaires, synthèse vocale du navigateur en repli, normal / lent) | ✅ |
 | Sauvegarde (localStorage + export/import), thème clair/sombre, responsive | ✅ |
-| 4 à 10 : écriture, vocabulaire, phrases et dialogues, grammaire, écoute, plan de 12 semaines, suivi | ⏳ à venir |
+| 4. Écriture : copie guidée sur canvas (doigt / souris) avec évaluation du tracé, dictée avec clavier cyrillique | ✅ |
+| 5. Vocabulaire : 8 thèmes (≈ 200 mots), cartes mémoire dans les deux sens, révision du jour, nombres à l'oreille | ✅ |
+| 6. Phrases (présentation, questions, survie) et 4 dialogues : audio à 2 voix, jeu de rôle, « répète après moi » | ✅ |
+| 7 à 10 : grammaire, mode écoute, plan de 12 semaines, suivi détaillé | ⏳ à venir |
 
 ## Lancer le site en local
 
@@ -48,6 +51,12 @@ Si aucune voix russe n'est installée, un bandeau l'explique avec les instructio
 
 Deux vitesses : 🔊 normal et 🐢 lent (débit 0,6 pour la synthèse, 0,7 pour les MP3).
 
+Dans les dialogues, chaque personnage a sa voix : une voix russe masculine ou féminine si le système en propose (Dmitry, Svetlana…), sinon la même voix, rendue plus grave ou plus aiguë.
+
+### Reconnaissance vocale (« répète après moi »)
+
+Le bouton 🎤 lit la phrase, puis écoute votre prononciation (Web Speech API, `ru-RU`) et affiche ce qu'il a compris, avec un pourcentage de ressemblance. Elle fonctionne dans Chrome, Edge et Safari, mais pas dans Firefox. Le navigateur demande l'autorisation d'utiliser le micro, et dans Chrome l'audio est envoyé au service de reconnaissance en ligne de Google. Sans reconnaissance, on peut toujours écouter et répéter à voix haute, et le jeu de rôle propose un bouton « J'ai dit ma réplique ».
+
 Pour une lettre isolée, le site ne fait **jamais** lire la lettre seule : il prononce un mot exemple qui la contient et affiche le son en français.
 
 ### Générer les MP3 (recommandé, meilleure qualité)
@@ -73,7 +82,9 @@ python3 tools/generate_audio.py --dry-run
 Le script :
 
 - parcourt tous les fichiers `data/*.json` (champs `ru` et `word`) ;
+- y ajoute les formes verbales (`forms`) et les nombres de 21 à 99 que le site compose ;
 - génère un MP3 par texte dans `audio/`, en sautant ceux qui existent déjà (relancez-le après chaque ajout de mots) ;
+- génère aussi les répliques des dialogues avec la voix du personnage (Dmitry pour les hommes, Svetlana pour les femmes), sous les clés `m|texte` et `f|texte` du manifeste ;
 - met à jour `audio/manifest.json`, que le site lit au démarrage.
 
 Avec `--voice dmitry`, les noms de fichiers changent : le manifeste pointe alors vers les nouveaux fichiers et les anciens peuvent être supprimés.
@@ -101,13 +112,31 @@ Dans `data/words-international.json` :
 - `level` : 1 = uniquement les lettres « amies » et « fausses amies », 2 = plus Б Г Д И Л П Ф З, 3 = toutes les lettres, 4 = mots longs.
 - `accept` : autres traductions acceptées en réponse libre (facultatif).
 
+### Ajouter un mot de vocabulaire ou un thème
+
+Les thèmes sont dans `data/vocab/<thème>.json`, et leur ordre dans `data/vocab/index.json`. Un mot :
+
+```json
+{ "ru": "говори́ть", "fr": "parler", "g": "m", "note": "facultatif", "forms": { "я": "говорю́", "ты": "говори́шь" } }
+```
+
+- `g` : genre (`m`, `f`, `n` ou `pl`), facultatif.
+- `forms` : formes conjuguées, pour les verbes.
+
+Pour un nouveau thème, copiez un fichier existant, changez son `id` (identique au nom du fichier) et ajoutez cet `id` dans `index.json`.
+
+### Ajouter une phrase ou un dialogue
+
+- Phrases : `data/phrases.json`, par sections, avec `{ "ru", "fr", "note" }`.
+- Dialogues : `data/dialogues.json`. Chaque dialogue a des rôles (`A`, `B`… avec `name`, `ru` et `voice`, qui vaut `m` ou `f`) et des répliques `{ "who": "A", "ru": "…", "fr": "…" }`.
+
 ### Toujours valider après une modification
 
 ```bash
 node tools/validate_data.mjs
 ```
 
-Le validateur vérifie que le JSON est correct, que l'accent tonique est présent et bien placé, que les lettres utilisées correspondent au niveau, qu'il n'y a pas de doublons, et que l'alphabet est complet et cohérent.
+Le validateur vérifie que le JSON est correct, que l'accent tonique est présent et bien placé (formes verbales comprises), que les lettres utilisées correspondent au niveau, qu'il n'y a pas de doublons (y compris entre thèmes de vocabulaire), que l'alphabet est complet et cohérent, et que chaque réplique de dialogue appartient à un rôle défini.
 
 ## Tests
 
@@ -146,11 +175,13 @@ js/core/
   srs.js                répétition espacée (Leitner, 5 boîtes : 0, 1, 3, 7, 14 jours)
   audio.js              MP3 puis synthèse vocale, choix de la voix, aide à l'installation
   text.js               accent tonique, normalisation des réponses, transcription latine
-  quiz.js               choix multiples, lettre masquée, tolérance aux fautes
+  quiz.js               choix multiples, lettre masquée, tolérance aux fautes, correction lettre par lettre, nombres
+  trace.js              évaluation d'un tracé de lettre (couverture + précision)
+  speech.js             reconnaissance vocale (« répète après moi »)
   ui.js                 création d'éléments, boutons « écouter », modale, toast
   dates.js, data.js     dates locales, chargement des JSON
-js/modules/             une page = un module (home, alphabet, letters-quiz, reading, settings)
-data/                   contenu (JSON)
+js/modules/             une page = un module (home, alphabet, letters-quiz, reading, writing, vocab, phrases, settings)
+data/                   contenu (JSON) ; data/vocab/ = un fichier par thème
 audio/                  MP3 générés et manifest.json
 tools/                  generate_audio.py, validate_data.mjs
 tests/unit, tests/e2e   tests

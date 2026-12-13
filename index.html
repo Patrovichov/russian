@@ -24,13 +24,25 @@
       <span class="brand-logo" aria-hidden="true">Я</span>
       <span class="brand-name">Russe en 3 mois</span>
     </a>
+    <!-- Navigation : tout s'affiche sur ordinateur ; sur téléphone, les liens « secondary »
+         sont rangés dans le panneau « Plus » (voir css/base.css). -->
     <nav class="mainnav" aria-label="Navigation principale">
       <a href="#/" data-route="">🏠<span>Accueil</span></a>
       <a href="#/alphabet" data-route="alphabet">🔤<span>Alphabet</span></a>
-      <a href="#/lettres" data-route="lettres">🎯<span>Lettres</span></a>
-      <a href="#/lecture" data-route="lecture">📖<span>Lecture</span></a>
-      <a href="#/reglages" data-route="reglages">⚙️<span>Réglages</span></a>
+      <a href="#/lettres" data-route="lettres" class="secondary">🎯<span>Lettres</span></a>
+      <a href="#/lecture" data-route="lecture" class="secondary">📖<span>Lecture</span></a>
+      <a href="#/ecriture" data-route="ecriture" class="secondary">✍️<span>Écriture</span></a>
+      <a href="#/vocabulaire" data-route="vocabulaire">🗂️<span>Vocabulaire</span></a>
+      <a href="#/phrases" data-route="phrases">💬<span>Phrases</span></a>
+      <a href="#/reglages" data-route="reglages" class="secondary">⚙️<span>Réglages</span></a>
+      <button type="button" class="more-btn" id="more-btn" aria-expanded="false" aria-controls="more-panel">☰<span>Plus</span></button>
     </nav>
+    <div class="more-panel" id="more-panel" hidden>
+      <a href="#/lettres" data-route="lettres">🎯 Entraînement aux lettres</a>
+      <a href="#/lecture" data-route="lecture">📖 Lecture de mots</a>
+      <a href="#/ecriture" data-route="ecriture">✍️ Écriture</a>
+      <a href="#/reglages" data-route="reglages">⚙️ Réglages</a>
+    </div>
     <button class="icon-btn theme-toggle" id="theme-toggle" type="button" title="Changer de thème" aria-label="Changer de thème">🌓</button>
   </header>
 

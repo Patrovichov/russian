@@ -80,3 +80,59 @@ export function matchAnswer(input, expected, normalize) {
   }
   return false;
 }
+
+/** Ressemblance entre deux chaînes, de 0 (rien à voir) à 1 (identiques). */
+export function similarity(a, b) {
+  if (!a && !b) return 1;
+  return 1 - levenshtein(a, b) / Math.max(a.length, b.length);
+}
+
+/**
+ * Compare lettre à lettre une réponse à la bonne réponse (alignement de Levenshtein).
+ * Renvoie une liste de { ch, status } avec status :
+ *   'ok'      lettre juste
+ *   'wrong'   lettre fausse (ch = la bonne lettre, got = la lettre tapée)
+ *   'missing' lettre oubliée (ch = la bonne lettre)
+ *   'extra'   lettre en trop (ch = la lettre tapée)
+ */
+export function diffChars(expected, given) {
+  const a = [...expected];
+  const b = [...given];
+  const dp = Array.from({ length: a.length + 1 }, (_, i) => [i, ...Array(b.length).fill(0)]);
+  for (let j = 1; j <= b.length; j++) dp[0][j] = j;
+  for (let i = 1; i <= a.length; i++) {
+    for (let j = 1; j <= b.length; j++) {
+      dp[i][j] = Math.min(dp[i - 1][j] + 1, dp[i][j - 1] + 1, dp[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+    }
+  }
+  // Remontée du chemin optimal, de la fin vers le début.
+  const out = [];
+  let i = a.length;
+  let j = b.length;
+  while (i > 0 || j > 0) {
+    if (i > 0 && j > 0 && dp[i][j] === dp[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)) {
+      out.push(a[i - 1] === b[j - 1] ? { ch: a[i - 1], status: 'ok' } : { ch: a[i - 1], got: b[j - 1], status: 'wrong' });
+      i--; j--;
+    } else if (i > 0 && dp[i][j] === dp[i - 1][j] + 1) {
+      out.push({ ch: a[i - 1], status: 'missing' });
+      i--;
+    } else {
+      out.push({ ch: b[j - 1], status: 'extra' });
+      j--;
+    }
+  }
+  return out.reverse();
+}
+
+/**
+ * Écrit un nombre de 0 à 100 en russe à partir de la liste des nombres de base
+ * (data/vocab/nombres.json : { n, ru }). 21 = « два́дцать оди́н ».
+ */
+export function numberToRussian(n, base) {
+  const byN = new Map(base.map((w) => [w.n, w.ru]));
+  if (byN.has(n)) return byN.get(n);
+  const tens = Math.floor(n / 10) * 10;
+  const units = n % 10;
+  if (n > 20 && n < 100 && byN.has(tens) && byN.has(units)) return `${byN.get(tens)} ${byN.get(units)}`;
+  throw new Error(`Nombre non géré : ${n}`);
+}

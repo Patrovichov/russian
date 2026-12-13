@@ -1,0 +1,33 @@
+{
+  "_doc": "Voir salutations.json pour le format.",
+  "id": "presentation",
+  "title": "Se présenter",
+  "emoji": "🙋",
+  "description": "Les pronoms et les mots pour dire qui vous êtes, d'où vous venez et ce que vous faites.",
+  "words": [
+    { "ru": "я", "fr": "je, moi" },
+    { "ru": "ты", "fr": "tu, toi", "note": "Avec la famille, les amis, les enfants." },
+    { "ru": "вы", "fr": "vous", "note": "Politesse, ou pluriel." },
+    { "ru": "он", "fr": "il, lui" },
+    { "ru": "она́", "fr": "elle" },
+    { "ru": "мы", "fr": "nous" },
+    { "ru": "они́", "fr": "ils, elles" },
+    { "ru": "и́мя", "fr": "prénom", "g": "n", "note": "Neutre, malgré sa fin en -я." },
+    { "ru": "фами́лия", "fr": "nom de famille", "g": "f", "note": "Faux ami : ce n'est pas « la famille » (= семья́)." },
+    { "ru": "Меня́ зову́т…", "fr": "Je m'appelle…", "note": "Mot à mot : « on m'appelle… »." },
+    { "ru": "студе́нт", "fr": "étudiant", "g": "m" },
+    { "ru": "студе́нтка", "fr": "étudiante", "g": "f" },
+    { "ru": "инжене́р", "fr": "ingénieur", "g": "m" },
+    { "ru": "врач", "fr": "médecin", "g": "m", "note": "Même pour une femme médecin." },
+    { "ru": "учи́тель", "fr": "professeur (école)", "g": "m" },
+    { "ru": "францу́з", "fr": "Français (homme)", "g": "m" },
+    { "ru": "францу́женка", "fr": "Française (femme)", "g": "f" },
+    { "ru": "ру́сский", "fr": "russe ; un Russe", "note": "Pas de majuscule aux nationalités en russe." },
+    { "ru": "язы́к", "fr": "langue", "g": "m", "note": "Veut aussi dire « la langue » (l'organe)." },
+    { "ru": "страна́", "fr": "pays", "g": "f" },
+    { "ru": "го́род", "fr": "ville", "g": "m" },
+    { "ru": "друг", "fr": "ami", "g": "m" },
+    { "ru": "подру́га", "fr": "amie", "g": "f" },
+    { "ru": "рабо́та", "fr": "travail", "g": "f" }
+  ]
+}

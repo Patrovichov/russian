@@ -1,0 +1,91 @@
+{
+  "_doc": "Dialogues simples. roles : lettre → { name, ru (nom en russe), voice ('f' ou 'm' : sert à varier la voix) }. lines : who (lettre du rôle), ru (accent tonique U+0301), fr, note (facultatif).",
+  "dialogues": [
+    {
+      "id": "connaissance",
+      "title": "Faire connaissance",
+      "emoji": "🤝",
+      "context": "Anna et Pierre se rencontrent à une fête d'étudiants. Ils se tutoient.",
+      "roles": {
+        "A": { "name": "Anna", "ru": "А́нна", "voice": "f" },
+        "B": { "name": "Pierre", "ru": "Пьер", "voice": "m" }
+      },
+      "lines": [
+        { "who": "A", "ru": "Приве́т! Как тебя́ зову́т?", "fr": "Salut ! Comment tu t'appelles ?" },
+        { "who": "B", "ru": "Приве́т! Меня́ зову́т Пьер. А тебя́?", "fr": "Salut ! Je m'appelle Pierre. Et toi ?" },
+        { "who": "A", "ru": "Меня́ зову́т А́нна. Ты отку́да?", "fr": "Je m'appelle Anna. Tu viens d'où ?" },
+        { "who": "B", "ru": "Я из Фра́нции, из Пари́жа. А ты?", "fr": "Je viens de France, de Paris. Et toi ?" },
+        { "who": "A", "ru": "Я из Москвы́. Ты студе́нт?", "fr": "Je suis de Moscou. Tu es étudiant ?" },
+        { "who": "B", "ru": "Да, я студе́нт. Я изуча́ю фи́зику.", "fr": "Oui, je suis étudiant. J'étudie la physique." },
+        { "who": "A", "ru": "Интере́сно! А я изуча́ю медици́ну.", "fr": "Intéressant ! Moi, j'étudie la médecine." },
+        { "who": "A", "ru": "Ты о́чень хорошо́ говори́шь по-ру́сски!", "fr": "Tu parles très bien russe !" },
+        { "who": "B", "ru": "Спаси́бо! Я учу́ ру́сский три ме́сяца.", "fr": "Merci ! J'apprends le russe depuis trois mois.", "note": "Pas de mot pour « depuis » ici : le présent + la durée suffisent." },
+        { "who": "A", "ru": "Прия́тно познако́миться!", "fr": "Enchantée !" },
+        { "who": "B", "ru": "Мне то́же!", "fr": "Moi aussi !" }
+      ]
+    },
+    {
+      "id": "cafe",
+      "title": "Au café",
+      "emoji": "☕",
+      "context": "Un client commande au café. On se vouvoie.",
+      "roles": {
+        "A": { "name": "Le serveur", "ru": "Официа́нт", "voice": "m" },
+        "B": { "name": "La cliente", "ru": "Клие́нтка", "voice": "f" }
+      },
+      "lines": [
+        { "who": "A", "ru": "Здра́вствуйте! Что вы хоти́те?", "fr": "Bonjour ! Que désirez-vous ?" },
+        { "who": "B", "ru": "Здра́вствуйте! Чай, пожа́луйста.", "fr": "Bonjour ! Un thé, s'il vous plaît." },
+        { "who": "A", "ru": "С молоко́м и́ли с лимо́ном?", "fr": "Avec du lait ou du citron ?" },
+        { "who": "B", "ru": "С лимо́ном. И ещё пиро́жное, пожа́луйста.", "fr": "Avec du citron. Et aussi une pâtisserie, s'il vous plaît." },
+        { "who": "A", "ru": "Э́то всё?", "fr": "Ce sera tout ?" },
+        { "who": "B", "ru": "Да, всё. Ско́лько с меня́?", "fr": "Oui, c'est tout. Je vous dois combien ?" },
+        { "who": "A", "ru": "Две́сти рубле́й.", "fr": "Deux cents roubles." },
+        { "who": "B", "ru": "Вот, пожа́луйста.", "fr": "Voilà." },
+        { "who": "A", "ru": "Спаси́бо! Прия́тного аппети́та!", "fr": "Merci ! Bon appétit !" }
+      ]
+    },
+    {
+      "id": "chemin",
+      "title": "Demander son chemin",
+      "emoji": "🧭",
+      "context": "Un touriste demande le métro à une passante.",
+      "roles": {
+        "A": { "name": "Le touriste", "ru": "Тури́ст", "voice": "m" },
+        "B": { "name": "La passante", "ru": "Прохо́жая", "voice": "f" }
+      },
+      "lines": [
+        { "who": "A", "ru": "Извини́те, пожа́луйста, где метро́?", "fr": "Excusez-moi, où est le métro ?" },
+        { "who": "B", "ru": "Метро́? Иди́те пря́мо, пото́м напра́во.", "fr": "Le métro ? Allez tout droit, puis à droite." },
+        { "who": "A", "ru": "Э́то далеко́?", "fr": "C'est loin ?" },
+        { "who": "B", "ru": "Нет, недалеко́. Пять мину́т пешко́м.", "fr": "Non, ce n'est pas loin. Cinq minutes à pied." },
+        { "who": "A", "ru": "А где здесь апте́ка?", "fr": "Et où y a-t-il une pharmacie par ici ?" },
+        { "who": "B", "ru": "Апте́ка спра́ва, ря́дом с ба́нком.", "fr": "La pharmacie est à droite, à côté de la banque." },
+        { "who": "A", "ru": "Большо́е спаси́бо!", "fr": "Merci beaucoup !" },
+        { "who": "B", "ru": "Не́ за что!", "fr": "De rien !" }
+      ]
+    },
+    {
+      "id": "magasin",
+      "title": "Au magasin",
+      "emoji": "🛒",
+      "context": "Une cliente achète du pain et de l'eau dans une petite épicerie.",
+      "roles": {
+        "A": { "name": "Le vendeur", "ru": "Продаве́ц", "voice": "m" },
+        "B": { "name": "La cliente", "ru": "Покупа́тельница", "voice": "f" }
+      },
+      "lines": [
+        { "who": "B", "ru": "Здра́вствуйте! У вас есть хлеб?", "fr": "Bonjour ! Vous avez du pain ?" },
+        { "who": "A", "ru": "Да, есть. Вот он.", "fr": "Oui. Le voici." },
+        { "who": "B", "ru": "Ско́лько он сто́ит?", "fr": "Combien coûte-t-il ?" },
+        { "who": "A", "ru": "Пятьдеся́т рубле́й.", "fr": "Cinquante roubles." },
+        { "who": "B", "ru": "И буты́лку воды́, пожа́луйста.", "fr": "Et une bouteille d'eau, s'il vous plaît." },
+        { "who": "A", "ru": "Вот, пожа́луйста. Всего́ сто рубле́й.", "fr": "Voilà. Cent roubles en tout." },
+        { "who": "B", "ru": "Мо́жно ка́ртой?", "fr": "Je peux payer par carte ?" },
+        { "who": "A", "ru": "Коне́чно.", "fr": "Bien sûr.", "note": "Se prononce « kaniéchna » : ici чн se dit « chn »." },
+        { "who": "B", "ru": "Спаси́бо! До свида́ния!", "fr": "Merci ! Au revoir !" },
+        { "who": "A", "ru": "До свида́ния!", "fr": "Au revoir !" }
+      ]
+    }
+  ]
+}

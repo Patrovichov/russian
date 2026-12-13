@@ -35,3 +35,25 @@ test('réponse libre : tolérance aux fautes et parenthèses facultatives', () =
   // Dictée en cyrillique : ё = е, accents ignorés
   assert.equal(matchAnswer('елка', ['ёлка'], normalizeAnswer), 'exact');
 });
+
+import { diffChars, similarity, numberToRussian } from '../../js/core/quiz.js';
+
+test('diffChars : lettres justes, fausses, oubliées, en trop', () => {
+  const st = (e, g) => diffChars(e, g).map((d) => d.status[0]).join('');
+  assert.equal(st('кот', 'кот'), 'ooo');
+  assert.equal(st('кот', 'кит'), 'owo');
+  assert.equal(st('метро', 'мтро'), 'omooo');
+  assert.equal([...st('сок', 'сокк')].sort().join(''), 'eooo', 'un к en trop (peu importe lequel)');
+  assert.equal(st('сок', ''), 'mmm');
+  assert.equal(similarity('привет', 'привет'), 1);
+  assert.ok(similarity('меня зовут пьер', 'меня зовут пьеро') > 0.9);
+});
+
+test('nombres : composition de 0 à 100', () => {
+  const base = [{ n: 1, ru: 'оди́н' }, { n: 2, ru: 'два' }, { n: 20, ru: 'два́дцать' }, { n: 40, ru: 'со́рок' }, { n: 100, ru: 'сто' }];
+  assert.equal(numberToRussian(2, base), 'два');
+  assert.equal(numberToRussian(21, base), 'два́дцать оди́н');
+  assert.equal(numberToRussian(42, base), 'со́рок два');
+  assert.equal(numberToRussian(100, base), 'сто');
+  assert.throws(() => numberToRussian(33, base));
+});

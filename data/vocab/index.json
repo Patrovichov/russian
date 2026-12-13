@@ -1,0 +1,4 @@
+{
+  "_doc": "Liste des thèmes de vocabulaire, dans l'ordre du parcours. Chaque id correspond à un fichier data/vocab/<id>.json. Pour ajouter un thème : créer le fichier (même format que les autres) puis ajouter son id ici.",
+  "themes": ["salutations", "presentation", "nombres", "famille", "nourriture", "temps", "lieux", "verbes"]
+}

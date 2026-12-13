@@ -19,4 +19,18 @@ J'ai rédigé le contenu russe avec soin : orthographe, accents toniques, traduc
 5. **Traductions de mots « faux amis »** : торт = gâteau (et non tarte), лимо́н = citron, но́мер = numéro **ou** chambre d'hôtel. Elles sont indiquées dans le champ `note` ou dans `accept`.
 6. **Paires minimales** de la section « Sons difficiles » (был/бил, брат/брать, мат/мать, у́гол/у́голь, лук/люк, нос/нёс, сел/съел) : je suis sûr de leur exactitude. Une relecture de la formulation des traductions françaises reste bienvenue.
 
+## Vocabulaire, phrases et dialogues (modules 5 et 6)
+
+7. **« Что вы хоти́те? »** (le serveur, au café) : c'est correct et simple, mais un serveur dira plus souvent « Что бу́дете зака́зывать? » (« Qu'allez-vous commander ? »). J'ai gardé la forme la plus facile pour un débutant.
+8. **« Я учу́ ру́сский три ме́сяца. »** (« J'apprends le russe depuis trois mois ») : c'est correct. « Я учу́ ру́сский уже́ три ме́сяца » serait encore plus naturel à l'oral.
+9. **Règle de l'âge** (Мне два́дцать оди́н **год**, два́дцать два **го́да**, два́дцать **лет**) : elle est donnée en note sous une forme simplifiée. Elle sera détaillée dans le module de grammaire.
+10. **Prononciations signalées en note** : здра́вствуйте (le premier в est muet), пожа́луйста (« pajalousta »), ничего́ et сего́дня (г prononcé « v »), коне́чно (« kaniéchna »), по́здно (д muet). Elles correspondent à la norme courante. Certaines personnes prononcent коне́чно avec « tch ».
+11. **Genres** : ко́фе est masculin selon la norme, même si le neutre est toléré à l'oral. па́па et де́душка sont masculins.
+12. **Formes verbales** (я / ты) : vérifiées une par une. Attention aux déplacements d'accent signalés : учу́ / у́чишь, пишу́ / пи́шешь, могу́ / мо́жешь, смотрю́ / смо́тришь, люблю́ / лю́бишь, хочу́ / хо́чешь.
+
+## Limites techniques à connaître
+
+- **Évaluation du tracé** (Écriture) : le site compare la forme dessinée au modèle (part de la forme couverte, part du tracé à l'intérieur). Il ne vérifie **pas** l'ordre ni le sens des traits. C'est une aide à l'entraînement, pas une correction d'enseignant.
+- **« Répète après moi »** : la reconnaissance vocale est faite pour des locuteurs natifs. Un « Presque » peut venir de l'outil autant que de votre prononciation. Servez-vous-en comme d'un indicateur, et comparez toujours à l'oreille avec le modèle.
+
 Si vous trouvez une erreur, corrigez le fichier JSON concerné dans `data/`, puis relancez `node tools/validate_data.mjs`.

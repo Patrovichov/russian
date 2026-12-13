@@ -43,6 +43,29 @@ export function scoreVoice(v) {
   return s;
 }
 
+const MALE = /dmitry|pavel|yuri|maxim|dmitri|male|мужской/i;
+const FEMALE = /svetlana|irina|milena|katya|ekaterina|dariya|female|женский/i;
+
+/** Genre deviné d'après le nom de la voix : 'm', 'f' ou null. */
+export function voiceGender(v) {
+  if (MALE.test(v.name || '')) return 'm';
+  if (FEMALE.test(v.name || '')) return 'f';
+  return null;
+}
+
+/**
+ * Voix pour un personnage de dialogue ('m' ou 'f').
+ * On prend la meilleure voix russe du bon genre si elle existe ; sinon la voix
+ * par défaut, et pitch indique comment la différencier (plus grave / plus aiguë).
+ */
+export function pickVoiceFor(gender, voices, fallback) {
+  const same = voices.filter((v) => isRussianVoice(v) && voiceGender(v) === gender);
+  if (same.length) return { voice: pickBestVoice(same), pitch: 1 };
+  const fbGender = fallback ? voiceGender(fallback) : null;
+  if (fbGender === gender) return { voice: fallback, pitch: 1 };
+  return { voice: fallback, pitch: gender === 'm' ? 0.75 : 1.2 };
+}
+
 /** Renvoie la meilleure voix russe d'une liste, ou null. */
 export function pickBestVoice(voices) {
   const ru = voices.filter(isRussianVoice);
@@ -176,7 +199,7 @@ export function stop() {
 /**
  * Prononce un texte russe.
  * @param {string} text texte (les accents toniques sont retirés automatiquement)
- * @param {object} opts { slow: boolean }
+ * @param {object} opts { slow: boolean, voice: 'm'|'f' (personnage de dialogue, facultatif) }
  * @returns {Promise<'mp3'|'tts'|'none'>} la source utilisée, résolue à la fin de la lecture
  */
 export function speak(text, opts = {}) {
@@ -184,23 +207,25 @@ export function speak(text, opts = {}) {
   const key = audioKey(text);
   stop();
 
-  // 1) MP3 pré-généré.
-  if (state.manifest[key]) {
+  // 1) MP3 pré-généré : d'abord la version « voix masculine / féminine » (clé « m|texte »)
+  //    si on en demande une, sinon la version par défaut.
+  const file = (opts.voice && state.manifest[`${opts.voice}|${key}`]) || state.manifest[key];
+  if (file) {
     return new Promise((resolve) => {
-      const audio = new Audio(`audio/${state.manifest[key]}`);
+      const audio = new Audio(`audio/${file}`);
       audio.playbackRate = MP3_RATES[speed];
       audio.preservesPitch = true;
       state.current = audio;
       audio.onended = () => resolve('mp3');
-      audio.onerror = () => resolve(speakTTS(key, speed)); // fichier absent → synthèse
-      audio.play().catch(() => resolve(speakTTS(key, speed)));
+      audio.onerror = () => resolve(speakTTS(key, speed, opts.voice)); // fichier absent → synthèse
+      audio.play().catch(() => resolve(speakTTS(key, speed, opts.voice)));
     });
   }
   // 2) Synthèse vocale.
-  return speakTTS(key, speed);
+  return speakTTS(key, speed, opts.voice);
 }
 
-function speakTTS(text, speed) {
+function speakTTS(text, speed, gender) {
   const synth = globalThis.speechSynthesis;
   if (!synth || state.status !== 'ok') {
     emit(); // l'interface rappellera qu'il manque une voix
@@ -208,8 +233,13 @@ function speakTTS(text, speed) {
   }
   return new Promise((resolve) => {
     const u = new SpeechSynthesisUtterance(text);
-    u.lang = state.voice?.lang || 'ru-RU';
-    if (state.voice) u.voice = state.voice;
+    // Personnage de dialogue : voix du bon genre si possible (sauf voix imposée dans les réglages).
+    const { voice, pitch } = gender && !state.preferredURI
+      ? pickVoiceFor(gender, state.voices, state.voice)
+      : { voice: state.voice, pitch: 1 };
+    u.lang = voice?.lang || 'ru-RU';
+    if (voice) u.voice = voice;
+    u.pitch = pitch;
     u.rate = RATES[speed];
     u.onend = () => resolve('tts');
     u.onerror = () => resolve('tts');

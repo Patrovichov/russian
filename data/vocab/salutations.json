@@ -1,0 +1,31 @@
+{
+  "_doc": "Format d'un thème : id, title, emoji, description, words[]. Chaque mot : ru (accent tonique U+0301 obligatoire dès 2 syllabes), fr, g (genre : m / f / n / pl, facultatif), note (facultatif).",
+  "id": "salutations",
+  "title": "Salutations et politesse",
+  "emoji": "👋",
+  "description": "Dire bonjour, au revoir, merci : les mots à connaître dès le premier jour.",
+  "words": [
+    { "ru": "Здра́вствуйте", "fr": "Bonjour (poli, ou à plusieurs)", "note": "Le premier в ne se prononce pas : « zdrastvouïtié »." },
+    { "ru": "Приве́т", "fr": "Salut", "note": "Entre amis, avec les personnes que l'on tutoie." },
+    { "ru": "До́брое у́тро", "fr": "Bonjour (le matin)" },
+    { "ru": "До́брый день", "fr": "Bonjour (dans la journée)" },
+    { "ru": "До́брый ве́чер", "fr": "Bonsoir" },
+    { "ru": "Споко́йной но́чи", "fr": "Bonne nuit" },
+    { "ru": "До свида́ния", "fr": "Au revoir", "note": "Se prononce d'un seul souffle : « dasvidania »." },
+    { "ru": "Пока́", "fr": "Salut, à plus (familier)" },
+    { "ru": "Спаси́бо", "fr": "Merci" },
+    { "ru": "Большо́е спаси́бо", "fr": "Merci beaucoup" },
+    { "ru": "Пожа́луйста", "fr": "S'il vous plaît ; je vous en prie", "note": "Se prononce souvent « pajalousta ». Sert aussi à répondre à « merci »." },
+    { "ru": "Не́ за что", "fr": "De rien", "note": "L'accent est sur не́ : « niézachta »." },
+    { "ru": "Извини́те", "fr": "Excusez-moi" },
+    { "ru": "Извини́", "fr": "Excuse-moi (tutoiement)" },
+    { "ru": "да", "fr": "oui" },
+    { "ru": "нет", "fr": "non" },
+    { "ru": "хорошо́", "fr": "bien ; d'accord" },
+    { "ru": "Как дела́?", "fr": "Comment ça va ?" },
+    { "ru": "отли́чно", "fr": "très bien, excellent" },
+    { "ru": "норма́льно", "fr": "ça va, correct" },
+    { "ru": "ничего́", "fr": "pas mal ; rien", "note": "Le г se prononce « v » : « nitchivo »." },
+    { "ru": "Всего́ хоро́шего", "fr": "Bonne continuation", "note": "Ici aussi, г se dit « v » : « vsivo kharochiva »." }
+  ]
+}

@@ -1,0 +1,119 @@
+{
+  "_doc": "Voir salutations.json pour le format.",
+  "id": "lieux",
+  "title": "Les lieux et l'orientation",
+  "emoji": "🗺️",
+  "description": "La ville, les magasins, les transports, et comment demander son chemin.",
+  "words": [
+    {
+      "ru": "где",
+      "fr": "où"
+    },
+    {
+      "ru": "здесь",
+      "fr": "ici"
+    },
+    {
+      "ru": "там",
+      "fr": "là-bas"
+    },
+    {
+      "ru": "спра́ва",
+      "fr": "à droite (position)"
+    },
+    {
+      "ru": "сле́ва",
+      "fr": "à gauche (position)"
+    },
+    {
+      "ru": "напра́во",
+      "fr": "vers la droite (direction)"
+    },
+    {
+      "ru": "нале́во",
+      "fr": "vers la gauche (direction)"
+    },
+    {
+      "ru": "пря́мо",
+      "fr": "tout droit"
+    },
+    {
+      "ru": "далеко́",
+      "fr": "loin"
+    },
+    {
+      "ru": "бли́зко",
+      "fr": "près"
+    },
+    {
+      "ru": "дом",
+      "fr": "maison ; immeuble",
+      "g": "m"
+    },
+    {
+      "ru": "кварти́ра",
+      "fr": "appartement",
+      "g": "f"
+    },
+    {
+      "ru": "у́лица",
+      "fr": "rue",
+      "g": "f"
+    },
+    {
+      "ru": "пло́щадь",
+      "fr": "place",
+      "g": "f"
+    },
+    {
+      "ru": "магази́н",
+      "fr": "magasin",
+      "g": "m"
+    },
+    {
+      "ru": "ры́нок",
+      "fr": "marché",
+      "g": "m"
+    },
+    {
+      "ru": "апте́ка",
+      "fr": "pharmacie",
+      "g": "f"
+    },
+    {
+      "ru": "больни́ца",
+      "fr": "hôpital",
+      "g": "f"
+    },
+    {
+      "ru": "гости́ница",
+      "fr": "hôtel",
+      "g": "f"
+    },
+    {
+      "ru": "вокза́л",
+      "fr": "gare",
+      "g": "m"
+    },
+    {
+      "ru": "остано́вка",
+      "fr": "arrêt (de bus)",
+      "g": "f"
+    },
+    {
+      "ru": "музе́й",
+      "fr": "musée",
+      "g": "m"
+    },
+    {
+      "ru": "туале́т",
+      "fr": "toilettes",
+      "g": "m"
+    },
+    {
+      "ru": "шко́ла",
+      "fr": "école",
+      "g": "f"
+    }
+  ]
+}

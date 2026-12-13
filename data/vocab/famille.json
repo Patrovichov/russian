@@ -1,0 +1,29 @@
+{
+  "_doc": "Voir salutations.json pour le format.",
+  "id": "famille",
+  "title": "La famille",
+  "emoji": "👨‍👩‍👧",
+  "description": "Parler de ses parents, de ses frères et sœurs, de ses enfants.",
+  "words": [
+    { "ru": "семья́", "fr": "famille", "g": "f" },
+    { "ru": "роди́тели", "fr": "parents", "g": "pl" },
+    { "ru": "мать", "fr": "mère", "g": "f" },
+    { "ru": "ма́ма", "fr": "maman", "g": "f" },
+    { "ru": "оте́ц", "fr": "père", "g": "m" },
+    { "ru": "па́па", "fr": "papa", "g": "m", "note": "Masculin, même s'il finit par -а." },
+    { "ru": "брат", "fr": "frère", "g": "m" },
+    { "ru": "сестра́", "fr": "sœur", "g": "f" },
+    { "ru": "сын", "fr": "fils", "g": "m" },
+    { "ru": "дочь", "fr": "fille (de quelqu'un)", "g": "f", "note": "Une fille (jeune femme) se dit де́вушка." },
+    { "ru": "муж", "fr": "mari", "g": "m" },
+    { "ru": "жена́", "fr": "épouse, femme", "g": "f" },
+    { "ru": "де́ти", "fr": "enfants", "g": "pl" },
+    { "ru": "ребёнок", "fr": "enfant, bébé", "g": "m" },
+    { "ru": "ба́бушка", "fr": "grand-mère", "g": "f" },
+    { "ru": "де́душка", "fr": "grand-père", "g": "m", "note": "Masculin, même s'il finit par -а." },
+    { "ru": "дя́дя", "fr": "oncle", "g": "m" },
+    { "ru": "тётя", "fr": "tante", "g": "f" },
+    { "ru": "де́вушка", "fr": "jeune femme ; petite amie", "g": "f" },
+    { "ru": "па́рень", "fr": "jeune homme ; petit ami", "g": "m" }
+  ]
+}

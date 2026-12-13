@@ -45,7 +45,10 @@ function walk(file, node, path = '') {
   else if (node && typeof node === 'object') {
     for (const [k, v] of Object.entries(node)) {
       if (RU_KEYS.has(k) && typeof v === 'string') checkRussian(file, v, `${path}.${k}`);
-      else walk(file, v, `${path}.${k}`);
+      else if (k === 'forms' && v && typeof v === 'object') {
+        // Formes verbales : { "я": "говорю́", "ты": "говори́шь" }
+        for (const [p, f] of Object.entries(v)) checkRussian(file, f, `${path}.forms.${p}`);
+      } else walk(file, v, `${path}.${k}`);
     }
   }
 }
@@ -54,8 +57,9 @@ function load(name) {
   return JSON.parse(readFileSync(join(DATA, name), 'utf8'));
 }
 
-/* 1) Tous les fichiers : JSON valide + accents. */
-for (const f of readdirSync(DATA).filter((f) => f.endsWith('.json'))) {
+/* 1) Tous les fichiers (y compris les sous-dossiers) : JSON valide + accents. */
+const allFiles = readdirSync(DATA, { recursive: true }).filter((f) => f.endsWith('.json'));
+for (const f of allFiles) {
   try {
     walk(f, load(f));
   } catch (e) {
@@ -109,6 +113,54 @@ for (const f of readdirSync(DATA).filter((f) => f.endsWith('.json'))) {
   for (const lv of levelIds) {
     const n = words.filter((w) => w.level === lv).length;
     if (n < 8) warn.push(`⚠ ${f} : seulement ${n} mots au niveau ${lv}`);
+  }
+}
+
+/* 4) Vocabulaire par thèmes. */
+{
+  const index = load('vocab/index.json');
+  const seenRu = new Map();
+  for (const id of index.themes) {
+    const f = `vocab/${id}.json`;
+    let theme;
+    try {
+      theme = load(f);
+    } catch {
+      err('vocab/index.json', `thème « ${id} » listé mais fichier ${f} introuvable ou invalide`);
+      continue;
+    }
+    if (theme.id !== id) err(f, `id « ${theme.id} » différent du nom de fichier`);
+    for (const k of ['title', 'emoji', 'description']) if (!theme[k]) err(f, `champ « ${k} » manquant`);
+    if (!Array.isArray(theme.words) || theme.words.length < 5) err(f, 'il faut au moins 5 mots');
+    for (const w of theme.words || []) {
+      if (!w.ru || !w.fr) err(f, `mot incomplet : ${JSON.stringify(w)}`);
+      if (w.g && !['m', 'f', 'n', 'pl'].includes(w.g)) err(f, `« ${w.ru} » : genre inconnu « ${w.g} »`);
+      const key = stripStress(w.ru).toLowerCase();
+      if (seenRu.has(key)) err(f, `« ${w.ru} » existe déjà dans le thème ${seenRu.get(key)}`);
+      seenRu.set(key, id);
+    }
+  }
+  const unlisted = allFiles.filter((f) => f.startsWith('vocab/') && f !== 'vocab/index.json' && !index.themes.includes(f.slice(6, -5)));
+  unlisted.forEach((f) => warn.push(`⚠ ${f} n'est pas listé dans vocab/index.json (il n'apparaîtra pas sur le site)`));
+  // Les nombres doivent avoir un champ n unique, de 0 à 100.
+  const nums = load('vocab/nombres.json').words.map((w) => w.n);
+  if (nums.some((n) => !Number.isInteger(n) || n < 0 || n > 100) || new Set(nums).size !== nums.length) err('vocab/nombres.json', 'champ n manquant, en double ou hors de 0-100');
+}
+
+/* 5) Phrases et dialogues. */
+{
+  const f = 'phrases.json';
+  for (const sec of load(f).sections) {
+    if (!sec.id || !sec.title || !sec.phrases?.length) err(f, `section incomplète « ${sec.id} »`);
+    for (const p of sec.phrases || []) if (!p.ru || !p.fr) err(f, `phrase incomplète dans ${sec.id}`);
+  }
+  const g = 'dialogues.json';
+  for (const d of load(g).dialogues) {
+    for (const l of d.lines) {
+      if (!d.roles[l.who]) err(g, `${d.id} : rôle « ${l.who} » inconnu`);
+      if (!l.ru || !l.fr) err(g, `${d.id} : réplique incomplète`);
+    }
+    for (const r of Object.values(d.roles)) if (!['f', 'm'].includes(r.voice)) err(g, `${d.id} : voice doit valoir f ou m`);
   }
 }
 

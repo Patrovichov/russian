@@ -1,0 +1,31 @@
+{
+  "_doc": "Voir salutations.json. forms = formes au présent pour я (je) et ты (tu) : la forme en ты donne la base des autres personnes.",
+  "id": "verbes",
+  "title": "Les verbes courants",
+  "emoji": "🏃",
+  "description": "Les 20 verbes les plus utiles, avec leurs formes « je » et « tu » au présent.",
+  "words": [
+    { "ru": "говори́ть", "fr": "parler", "forms": { "я": "говорю́", "ты": "говори́шь" } },
+    { "ru": "понима́ть", "fr": "comprendre", "forms": { "я": "понима́ю", "ты": "понима́ешь" } },
+    { "ru": "знать", "fr": "savoir, connaître", "forms": { "я": "зна́ю", "ты": "зна́ешь" } },
+    { "ru": "жить", "fr": "vivre, habiter", "forms": { "я": "живу́", "ты": "живёшь" } },
+    { "ru": "рабо́тать", "fr": "travailler", "forms": { "я": "рабо́таю", "ты": "рабо́таешь" } },
+    { "ru": "изуча́ть", "fr": "étudier (une matière)", "forms": { "я": "изуча́ю", "ты": "изуча́ешь" } },
+    { "ru": "учи́ть", "fr": "apprendre (par cœur)", "forms": { "я": "учу́", "ты": "у́чишь" }, "note": "L'accent change de place : учу́ mais у́чишь." },
+    { "ru": "чита́ть", "fr": "lire", "forms": { "я": "чита́ю", "ты": "чита́ешь" } },
+    { "ru": "писа́ть", "fr": "écrire", "forms": { "я": "пишу́", "ты": "пи́шешь" } },
+    { "ru": "слу́шать", "fr": "écouter", "forms": { "я": "слу́шаю", "ты": "слу́шаешь" } },
+    { "ru": "смотре́ть", "fr": "regarder", "forms": { "я": "смотрю́", "ты": "смо́тришь" } },
+    { "ru": "де́лать", "fr": "faire", "forms": { "я": "де́лаю", "ты": "де́лаешь" } },
+    { "ru": "люби́ть", "fr": "aimer", "forms": { "я": "люблю́", "ты": "лю́бишь" } },
+    { "ru": "хоте́ть", "fr": "vouloir", "forms": { "я": "хочу́", "ты": "хо́чешь" } },
+    { "ru": "мочь", "fr": "pouvoir", "forms": { "я": "могу́", "ты": "мо́жешь" } },
+    { "ru": "идти́", "fr": "aller (à pied)", "forms": { "я": "иду́", "ты": "идёшь" } },
+    { "ru": "е́хать", "fr": "aller (en véhicule)", "forms": { "я": "е́ду", "ты": "е́дешь" } },
+    { "ru": "есть", "fr": "manger", "forms": { "я": "ем", "ты": "ешь" }, "note": "À ne pas confondre avec есть « il y a » (у меня́ есть = j'ai)." },
+    { "ru": "пить", "fr": "boire", "forms": { "я": "пью", "ты": "пьёшь" } },
+    { "ru": "спать", "fr": "dormir", "forms": { "я": "сплю", "ты": "спишь" } },
+    { "ru": "покупа́ть", "fr": "acheter", "forms": { "я": "покупа́ю", "ты": "покупа́ешь" } },
+    { "ru": "звони́ть", "fr": "téléphoner", "forms": { "я": "звоню́", "ты": "звони́шь" } }
+  ]
+}

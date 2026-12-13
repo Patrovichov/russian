@@ -16,6 +16,9 @@ const ROUTES = {
   alphabet: () => import('./modules/alphabet.js'),
   lettres: () => import('./modules/letters-quiz.js'),
   lecture: () => import('./modules/reading.js'),
+  ecriture: () => import('./modules/writing.js'),
+  vocabulaire: () => import('./modules/vocab.js'),
+  phrases: () => import('./modules/phrases.js'),
   reglages: () => import('./modules/settings.js'),
 };
 
@@ -74,6 +77,21 @@ function renderBanner(info) {
 onAudioChange(renderBanner);
 initAudio({ preferredURI: store.get().settings.voiceURI });
 
+/* ---------- Menu « Plus » (mobile) ---------- */
+const moreBtn = document.getElementById('more-btn');
+const morePanel = document.getElementById('more-panel');
+function setMore(open) {
+  morePanel.hidden = !open;
+  moreBtn.setAttribute('aria-expanded', String(open));
+}
+moreBtn.addEventListener('click', (e) => {
+  e.stopPropagation();
+  setMore(morePanel.hidden);
+});
+document.addEventListener('click', (e) => {
+  if (!morePanel.hidden && !morePanel.contains(e.target)) setMore(false);
+});
+
 /* ---------- Routeur ---------- */
 function parseHash() {
   const raw = location.hash.replace(/^#\/?/, '');
@@ -89,7 +107,8 @@ async function route() {
   cleanup = null;
   stopAudio();
 
-  document.querySelectorAll('.mainnav a').forEach((a) => {
+  setMore(false);
+  document.querySelectorAll('.mainnav a, .more-panel a').forEach((a) => {
     a.classList.toggle('active', a.dataset.route === name);
     if (a.dataset.route === name) a.setAttribute('aria-current', 'page');
     else a.removeAttribute('aria-current');

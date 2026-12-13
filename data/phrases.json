@@ -1,0 +1,64 @@
+{
+  "_doc": "Phrases utiles, groupées par section (ordre du parcours). Chaque phrase : ru (accent tonique U+0301), fr, note (facultatif). La présentation vient en premier : c'est l'objectif n°1.",
+  "sections": [
+    {
+      "id": "presentation",
+      "title": "Me présenter",
+      "emoji": "🙋",
+      "description": "L'objectif n°1 : savoir dire qui vous êtes en quelques phrases. Remplacez les exemples par votre situation.",
+      "phrases": [
+        { "ru": "Здра́вствуйте!", "fr": "Bonjour !" },
+        { "ru": "Меня́ зову́т Пьер.", "fr": "Je m'appelle Pierre.", "note": "Mettez votre prénom à la place de Пьер. Mot à mot : « on m'appelle Pierre »." },
+        { "ru": "Я из Фра́нции.", "fr": "Je viens de France.", "note": "из + pays au génitif : Фра́нция → из Фра́нции." },
+        { "ru": "Я францу́з.", "fr": "Je suis français.", "note": "Pas de verbe « être » au présent ! Au féminin : Я францу́женка." },
+        { "ru": "Я живу́ в Пари́же.", "fr": "J'habite à Paris.", "note": "в + ville au prépositionnel : Пари́ж → в Пари́же." },
+        { "ru": "Я студе́нт.", "fr": "Je suis étudiant.", "note": "Au féminin : Я студе́нтка." },
+        { "ru": "Я изуча́ю фи́зику.", "fr": "J'étudie la physique.", "note": "Après « j'étudie », фи́зика devient фи́зику (accusatif)." },
+        { "ru": "Я учу́ ру́сский язы́к.", "fr": "J'apprends le russe." },
+        { "ru": "Я немно́го говорю́ по-ру́сски.", "fr": "Je parle un peu russe." },
+        { "ru": "Мне два́дцать лет.", "fr": "J'ai vingt ans.", "note": "Mot à mot : « à moi vingt ans ». On dit год après 1, 21, 31… et го́да après 2-4, 22-24… : Мне два́дцать оди́н год, Мне два́дцать два го́да." },
+        { "ru": "Прия́тно познако́миться!", "fr": "Enchanté(e) !" },
+        { "ru": "А вас как зову́т?", "fr": "Et vous, comment vous appelez-vous ?" }
+      ]
+    },
+    {
+      "id": "questions",
+      "title": "Poser des questions",
+      "emoji": "❓",
+      "description": "Pour faire durer la conversation, il faut savoir relancer.",
+      "phrases": [
+        { "ru": "Как вас зову́т?", "fr": "Comment vous appelez-vous ?" },
+        { "ru": "Как тебя́ зову́т?", "fr": "Comment t'appelles-tu ?" },
+        { "ru": "Отку́да вы?", "fr": "D'où venez-vous ?" },
+        { "ru": "Где вы живёте?", "fr": "Où habitez-vous ?" },
+        { "ru": "Кем вы рабо́таете?", "fr": "Quel est votre métier ?" },
+        { "ru": "Что вы изуча́ете?", "fr": "Qu'est-ce que vous étudiez ?" },
+        { "ru": "Ско́лько вам лет?", "fr": "Quel âge avez-vous ?" },
+        { "ru": "У вас есть бра́тья и́ли сёстры?", "fr": "Avez-vous des frères ou des sœurs ?" },
+        { "ru": "Что вы лю́бите де́лать?", "fr": "Qu'aimez-vous faire ?" },
+        { "ru": "Я люблю́ чита́ть.", "fr": "J'aime lire." },
+        { "ru": "Как дела́?", "fr": "Comment ça va ?" },
+        { "ru": "Хорошо́, спаси́бо. А у вас?", "fr": "Bien, merci. Et vous ?" }
+      ]
+    },
+    {
+      "id": "survie",
+      "title": "Phrases de survie",
+      "emoji": "🛟",
+      "description": "Quand on ne comprend pas, qu'on cherche quelque chose ou qu'on veut payer.",
+      "phrases": [
+        { "ru": "Я не понима́ю.", "fr": "Je ne comprends pas." },
+        { "ru": "Повтори́те, пожа́луйста.", "fr": "Répétez, s'il vous plaît." },
+        { "ru": "Говори́те ме́дленнее, пожа́луйста.", "fr": "Parlez plus lentement, s'il vous plaît." },
+        { "ru": "Вы говори́те по-францу́зски?", "fr": "Parlez-vous français ?" },
+        { "ru": "Я не зна́ю.", "fr": "Je ne sais pas." },
+        { "ru": "Что э́то?", "fr": "Qu'est-ce que c'est ?" },
+        { "ru": "Как э́то по-ру́сски?", "fr": "Comment dit-on ça en russe ?" },
+        { "ru": "Где туале́т?", "fr": "Où sont les toilettes ?" },
+        { "ru": "Ско́лько сто́ит?", "fr": "Combien ça coûte ?" },
+        { "ru": "Мо́жно ка́ртой?", "fr": "Je peux payer par carte ?" },
+        { "ru": "Извини́те, я не ру́сский.", "fr": "Excusez-moi, je ne suis pas russe.", "note": "Au féminin : я не ру́сская." }
+      ]
+    }
+  ]
+}

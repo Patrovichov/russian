@@ -52,13 +52,13 @@ export function mount(container, ...children) {
 /**
  * Boutons « écouter » : 🔊 normal et 🐢 lent.
  * @param {string} text texte russe à prononcer
- * @param {object} opts { big: boolean, label: string }
+ * @param {object} opts { big, compact, label, voice: 'm'|'f' (personnage de dialogue) }
  */
 export function listenButtons(text, opts = {}) {
   const play = async (btn, slow) => {
     btn.classList.add('playing');
     try {
-      await speak(text, { slow });
+      await speak(text, { slow, voice: opts.voice });
     } finally {
       btn.classList.remove('playing');
     }
@@ -156,4 +156,60 @@ export function chips(options, current, onChange) {
     row.append(b);
   }
   return row;
+}
+
+/* ---------- Clavier cyrillique virtuel ---------- */
+
+/** Disposition russe standard (ЙЦУКЕН), celle des claviers vendus en Russie. */
+export const RU_LAYOUT = [
+  'йцукенгшщзхъ',
+  'фывапролджэ',
+  'ячсмитьбюё',
+];
+
+/**
+ * Clavier virtuel qui écrit dans un <input>. Il remplace le clavier du téléphone
+ * (inputmode="none") tant qu'il est affiché ; un bouton permet de revenir au
+ * clavier du système (utile si vous avez installé la disposition russe).
+ */
+export function cyrillicKeyboard(input) {
+  const insert = (txt) => {
+    const start = input.selectionStart ?? input.value.length;
+    const end = input.selectionEnd ?? input.value.length;
+    input.value = input.value.slice(0, start) + txt + input.value.slice(end);
+    input.setSelectionRange(start + txt.length, start + txt.length);
+    input.dispatchEvent(new Event('input', { bubbles: true }));
+  };
+  const backspace = () => {
+    const start = input.selectionStart ?? input.value.length;
+    const end = input.selectionEnd ?? input.value.length;
+    const from = start === end ? Math.max(0, start - 1) : start;
+    input.value = input.value.slice(0, from) + input.value.slice(end);
+    input.setSelectionRange(from, from);
+    input.dispatchEvent(new Event('input', { bubbles: true }));
+  };
+  const key = (label, action, cls = '') => {
+    const b = h('button', { type: 'button', class: `key ${cls}`, 'aria-label': label === '⌫' ? 'Effacer' : label === '␣' ? 'Espace' : label }, label);
+    // pointerdown + preventDefault : le champ garde le focus (pas de clavier système qui surgit).
+    b.addEventListener('pointerdown', (e) => { e.preventDefault(); action(); });
+    b.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); action(); } });
+    return b;
+  };
+  const kb = h('div', { class: 'ru-keyboard', role: 'group', 'aria-label': 'Clavier cyrillique' },
+    RU_LAYOUT.map((row, i) => h('div', { class: 'krow' },
+      [...row].map((c) => key(c, () => insert(c))),
+      i === 2 ? key('⌫', backspace, 'wide') : null)),
+    h('div', { class: 'krow' }, key('␣', () => insert(' '), 'space')));
+
+  input.setAttribute('inputmode', 'none');
+  const toggle = h('button', { type: 'button', class: 'btn small ghost' }, '⌨️ Utiliser mon clavier');
+  toggle.addEventListener('click', () => {
+    const hide = !kb.hidden;
+    kb.hidden = hide;
+    if (hide) input.removeAttribute('inputmode');
+    else input.setAttribute('inputmode', 'none');
+    toggle.textContent = hide ? '🔤 Afficher le clavier cyrillique' : '⌨️ Utiliser mon clavier';
+    input.focus();
+  });
+  return h('div', { class: 'kb-wrap' }, kb, toggle);
 }

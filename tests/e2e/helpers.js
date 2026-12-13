@@ -45,7 +45,7 @@ export function fakeSpeech(withVoice = true) {
     window.__spoken = [];
     const synth = new EventTarget();
     synth.getVoices = () => voices;
-    synth.speak = (u) => { window.__spoken.push({ text: u.text, rate: u.rate, voice: u.voice && u.voice.name, lang: u.lang }); setTimeout(() => u.onend && u.onend(), 5); };
+    synth.speak = (u) => { window.__spoken.push({ text: u.text, rate: u.rate, pitch: u.pitch, voice: u.voice && u.voice.name, lang: u.lang }); setTimeout(() => u.onend && u.onend(), 5); };
     synth.cancel = () => {};
     synth.resume = () => {};
     Object.defineProperty(window, 'speechSynthesis', { value: synth, configurable: true });

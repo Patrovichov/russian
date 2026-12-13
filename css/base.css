@@ -138,26 +138,42 @@ button, input, select, textarea { font: inherit; color: inherit; }
 }
 .theme-toggle { margin-left: auto; }
 
-/* Mobile : navigation en barre fixe en bas de l'écran. */
+/* Mobile : navigation en barre fixe en bas de l'écran (4 liens + « Plus »). */
 .mainnav {
   position: fixed; bottom: 0; left: 0; right: 0; z-index: 20;
   display: flex; justify-content: space-around;
   background: var(--surface); border-top: 1px solid var(--border);
   padding: 4px 2px calc(4px + env(safe-area-inset-bottom));
 }
-.mainnav a {
+.mainnav a, .more-btn {
   display: flex; flex-direction: column; align-items: center; gap: 1px;
-  padding: 6px 8px; border-radius: 10px; text-decoration: none;
-  color: var(--muted); font-size: 1.25rem; min-width: 56px;
+  padding: 6px 8px; border-radius: 10px; text-decoration: none; border: 0; background: none; cursor: pointer;
+  color: var(--muted); font-size: 1.25rem; min-width: 56px; font-family: inherit;
 }
-.mainnav a span { font-size: .7rem; }
-.mainnav a.active { color: var(--primary); background: var(--surface-2); }
+.mainnav a span, .more-btn span { font-size: .7rem; }
+.mainnav a.active, .more-panel a.active, .more-btn[aria-expanded='true'] { color: var(--primary); background: var(--surface-2); }
+.mainnav a.secondary { display: none; }
+
+.more-panel {
+  position: fixed; right: 8px; bottom: calc(70px + env(safe-area-inset-bottom)); z-index: 25;
+  display: flex; flex-direction: column; min-width: 230px; padding: 6px;
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+  box-shadow: 0 10px 30px rgb(0 0 0 / .2);
+}
+.more-panel a { padding: 12px 14px; border-radius: 10px; text-decoration: none; color: var(--text); }
 
 @media (min-width: 760px) {
-  .mainnav { position: static; border: 0; padding: 0; gap: 4px; justify-content: flex-start; }
-  .mainnav a { flex-direction: row; gap: 6px; font-size: 1rem; min-width: 0; padding: 8px 12px; }
-  .mainnav a span { font-size: .95rem; }
+  .mainnav { position: static; border: 0; padding: 0; gap: 2px; justify-content: flex-start; }
+  .mainnav a, .mainnav a.secondary { display: flex; flex-direction: row; gap: 6px; font-size: 1rem; min-width: 0; padding: 8px 9px; }
+  .mainnav a span { font-size: .92rem; }
+  .more-btn, .more-panel { display: none !important; }
 }
+/* Écran moyen : icônes seules pour que tout tienne sur une ligne. */
+@media (min-width: 760px) and (max-width: 1099px) {
+  .mainnav a span { display: none; }
+  .mainnav a { font-size: 1.2rem; padding: 8px 10px; }
+}
+@media (max-width: 1250px) and (min-width: 760px) { .brand-name { display: none; } }
 @media (max-width: 420px) { .brand-name { display: none; } }
 
 /* ---------- Contenu ---------- */
