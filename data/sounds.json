@@ -1,0 +1,134 @@
+{
+  "_doc": "Section « sons difficiles » de l'alphabet. Chaque section : id, title, letters (lettres concernées), explain (paragraphes), examples (mots avec audio), pairs (paires minimales à comparer : a / b). Accent tonique marqué par U+0301 (sauf monosyllabes et ё).",
+  "vowelTable": {
+    "title": "Voyelles « dures » et « douces »",
+    "explain": "Chaque voyelle a une jumelle « douce » qui ajoute un petit « i » devant (en début de mot) ou qui mouille la consonne d'avant.",
+    "hard": ["а", "э", "ы", "о", "у"],
+    "soft": ["я", "е", "и", "ё", "ю"],
+    "hardSounds": ["a", "è", "y", "o", "ou"],
+    "softSounds": ["ia", "ié", "i", "io", "iou"]
+  },
+  "sections": [
+    {
+      "id": "y",
+      "title": "Ы : le « i » qui recule",
+      "letters": ["Ы"],
+      "explain": [
+        "Ы n'existe pas en français. Placez la bouche pour dire « i », puis reculez la langue vers le fond, comme pour dire « ou ». Le son est sourd, un peu étouffé.",
+        "Astuce : dites « i » en serrant légèrement les dents et en reculant la langue, comme une petite grimace de dégoût."
+      ],
+      "examples": [
+        { "ru": "сыр", "fr": "fromage" },
+        { "ru": "ты", "fr": "tu" },
+        { "ru": "мы", "fr": "nous" },
+        { "ru": "вы", "fr": "vous" }
+      ],
+      "pairs": [
+        { "a": { "ru": "был", "fr": "il était" }, "b": { "ru": "бил", "fr": "il frappait" } },
+        { "a": { "ru": "мы́ло", "fr": "savon" }, "b": { "ru": "ми́ло", "fr": "c'est mignon" } }
+      ]
+    },
+    {
+      "id": "ch",
+      "title": "Ш, Щ, Ч, Ж : les chuintantes",
+      "letters": ["Ш", "Щ", "Ч", "Ж"],
+      "explain": [
+        "Ш = « ch » dur et épais (langue un peu reculée). Ж = sa version sonore, un « j » dur.",
+        "Щ = « ch » long et doux, langue plus en avant, comme en souriant. Ч = « tch » toujours doux.",
+        "Particularité : après Ж et Ш, la lettre и se prononce comme ы (жить = « jyt' »). Et le mot что (quoi) se prononce « chto »."
+      ],
+      "examples": [
+        { "ru": "шко́ла", "fr": "école" },
+        { "ru": "борщ", "fr": "bortsch" },
+        { "ru": "ещё", "fr": "encore" },
+        { "ru": "час", "fr": "heure" },
+        { "ru": "что", "fr": "quoi (prononcé « chto »)" },
+        { "ru": "жена́", "fr": "épouse" },
+        { "ru": "жить", "fr": "vivre (prononcé « jyt' »)" }
+      ],
+      "pairs": []
+    },
+    {
+      "id": "soft",
+      "title": "Consonnes dures et douces (mouillées)",
+      "letters": ["Ь", "Я", "Е", "И", "Ё", "Ю"],
+      "explain": [
+        "Presque chaque consonne russe existe en deux versions : dure (normale) et douce (« mouillée », la langue se colle au palais comme pour un petit « i »).",
+        "Une consonne devient douce si elle est suivie de я, е, и, ё, ю ou du signe mou ь. Comparez « n » et « gn » dans « agneau » : c'est la même idée.",
+        "C'est important : la différence change le sens du mot !"
+      ],
+      "examples": [],
+      "pairs": [
+        { "a": { "ru": "брат", "fr": "frère" }, "b": { "ru": "брать", "fr": "prendre" } },
+        { "a": { "ru": "мат", "fr": "échec et mat" }, "b": { "ru": "мать", "fr": "mère" } },
+        { "a": { "ru": "у́гол", "fr": "coin, angle" }, "b": { "ru": "у́голь", "fr": "charbon" } },
+        { "a": { "ru": "лук", "fr": "oignon" }, "b": { "ru": "люк", "fr": "trappe, plaque d'égout" } },
+        { "a": { "ru": "нос", "fr": "nez" }, "b": { "ru": "нёс", "fr": "il portait" } }
+      ]
+    },
+    {
+      "id": "signs",
+      "title": "Ь et Ъ : les deux signes muets",
+      "letters": ["Ь", "Ъ"],
+      "explain": [
+        "Ь (signe mou) ne se prononce pas : il adoucit la consonne précédente (день, соль). Devant une voyelle, il ajoute aussi un petit « i » : семья́ = « sim-ia ».",
+        "Ъ (signe dur) ne se prononce pas non plus : il sépare la consonne de la voyelle suivante, avec une micro-pause. Il est rare."
+      ],
+      "examples": [
+        { "ru": "день", "fr": "jour" },
+        { "ru": "соль", "fr": "sel" },
+        { "ru": "семья́", "fr": "famille" },
+        { "ru": "подъе́зд", "fr": "entrée d'immeuble" },
+        { "ru": "объявле́ние", "fr": "annonce" }
+      ],
+      "pairs": [
+        { "a": { "ru": "сел", "fr": "il s'est assis" }, "b": { "ru": "съел", "fr": "il a mangé" } }
+      ]
+    },
+    {
+      "id": "akanye",
+      "title": "Le О non accentué se dit « a »",
+      "letters": ["О"],
+      "explain": [
+        "En russe, seule la syllabe accentuée est prononcée clairement. Un о qui n'est pas accentué se prononce « a » (ou un son neutre).",
+        "C'est pour cela que le site marque toujours l'accent tonique : молоко́ s'écrit avec trois o, mais se dit « ma-la-KO »."
+      ],
+      "examples": [
+        { "ru": "молоко́", "fr": "lait (« ma-la-KO »)" },
+        { "ru": "хорошо́", "fr": "bien (« kha-ra-CHO »)" },
+        { "ru": "спаси́бо", "fr": "merci (« spa-SI-ba »)" },
+        { "ru": "Москва́", "fr": "Moscou (« mask-VA »)" }
+      ],
+      "pairs": []
+    },
+    {
+      "id": "unstressed-e",
+      "title": "Е et Я non accentués se disent plutôt « i »",
+      "letters": ["Е", "Я"],
+      "explain": [
+        "Avant la syllabe accentuée, е et я se réduisent souvent à un « i » bref."
+      ],
+      "examples": [
+        { "ru": "сестра́", "fr": "sœur (« sis-TRA »)" },
+        { "ru": "язы́к", "fr": "langue (« i-ZYK »)" },
+        { "ru": "телефо́н", "fr": "téléphone (« ti-li-FON »)" }
+      ],
+      "pairs": []
+    },
+    {
+      "id": "devoicing",
+      "title": "En fin de mot, les consonnes « s'assourdissent »",
+      "letters": ["Б", "В", "Г", "Д", "Ж", "З"],
+      "explain": [
+        "À la fin d'un mot, б → p, в → f, г → k, д → t, ж → ch, з → s. On écrit хлеб, mais on dit « khliép »."
+      ],
+      "examples": [
+        { "ru": "хлеб", "fr": "pain (« khliép »)" },
+        { "ru": "друг", "fr": "ami (« drouk »)" },
+        { "ru": "год", "fr": "année (« got »)" },
+        { "ru": "глаз", "fr": "œil (« glas »)" }
+      ],
+      "pairs": []
+    }
+  ]
+}

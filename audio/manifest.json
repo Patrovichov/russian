@@ -1,0 +1,5 @@
+{
+  "_doc": "Généré par tools/generate_audio.py. files : texte russe SANS accent tonique → nom du fichier MP3 dans ce dossier. Vide = le site utilise la synthèse vocale du navigateur.",
+  "voice": null,
+  "files": {}
+}

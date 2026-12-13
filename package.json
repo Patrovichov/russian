@@ -1,0 +1,12 @@
+{
+  "name": "russe-3-mois",
+  "private": true,
+  "type": "module",
+  "description": "Site statique pour apprendre le russe en 3 mois (francophones débutants).",
+  "scripts": {
+    "start": "python3 -m http.server 8000",
+    "test": "node --test tests/unit/*.test.js",
+    "test:e2e": "node --test --test-timeout=90000 tests/e2e/*.test.js",
+    "validate": "node tools/validate_data.mjs"
+  }
+}

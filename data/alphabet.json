@@ -1,0 +1,260 @@
+{
+  "_doc": "Les 33 lettres dans l'ordre de l'alphabet russe. Champs : upper/lower = majuscule/minuscule ; name = nom russe de la lettre ; group = amies | fausses | nouvelles ; sound = son expliqué ; short = son en 2-3 caractères (doit être unique, sert aux quiz) ; example.word = mot exemple (contient la lettre, accent tonique marqué par U+0301 sauf monosyllabes / ё) ; example.pron = prononciation à la française, syllabe accentuée en MAJUSCULES ; tip = astuce ; script = remarque sur la forme manuscrite (facultatif) ; confusions = lettres souvent confondues (sert à choisir les mauvaises réponses des quiz).",
+  "groups": [
+    {
+      "id": "amies",
+      "label": "Les amies",
+      "emoji": "🤝",
+      "description": "Elles ressemblent à nos lettres ET se prononcent presque pareil. Vous les savez déjà !"
+    },
+    {
+      "id": "fausses",
+      "label": "Les fausses amies",
+      "emoji": "🎭",
+      "description": "Elles ressemblent à des lettres latines… mais se prononcent autrement. Le piège n°1 du débutant."
+    },
+    {
+      "id": "nouvelles",
+      "label": "Les nouvelles",
+      "emoji": "✨",
+      "description": "Des formes inconnues, mais souvent des sons faciles. Beaucoup viennent de l'alphabet grec."
+    }
+  ],
+  "letters": [
+    {
+      "upper": "А", "lower": "а", "name": "а", "group": "amies",
+      "sound": "« a » comme dans « papa »", "short": "a",
+      "example": { "word": "ма́ма", "fr": "maman", "pron": "MA-ma" },
+      "tip": "Identique à notre A. Facile !",
+      "confusions": ["Я"]
+    },
+    {
+      "upper": "Б", "lower": "б", "name": "бэ", "group": "nouvelles",
+      "sound": "« b » comme dans « bébé »", "short": "b",
+      "example": { "word": "ба́бушка", "fr": "grand-mère", "pron": "BA-bou-chka" },
+      "tip": "Un B avec la boucle du haut ouverte. La minuscule б ressemble au chiffre 6 : « Bébé a 6 mois ».",
+      "confusions": ["В"]
+    },
+    {
+      "upper": "В", "lower": "в", "name": "вэ", "group": "fausses",
+      "sound": "« v » comme dans « vélo »", "short": "v",
+      "example": { "word": "вода́", "fr": "eau", "pron": "va-DA" },
+      "tip": "Piège ! Ça ressemble à un B, mais c'est un V. Pensez à « V comme Vodka » : во́дка.",
+      "confusions": ["Б"]
+    },
+    {
+      "upper": "Г", "lower": "г", "name": "гэ", "group": "nouvelles",
+      "sound": "« g » dur comme dans « gare » (jamais « j »)", "short": "g",
+      "example": { "word": "гита́ра", "fr": "guitare", "pron": "gui-TA-ra" },
+      "tip": "Une potence, comme le gamma grec Γ : G comme Gamma. Même devant e/i, il reste dur : гита́ра = « guitara ».",
+      "confusions": ["Т", "П"]
+    },
+    {
+      "upper": "Д", "lower": "д", "name": "дэ", "group": "nouvelles",
+      "sound": "« d » comme dans « dos »", "short": "d",
+      "example": { "word": "дом", "fr": "maison", "pron": "dom" },
+      "tip": "Une petite maison avec deux pieds : D comme Дом (maison). Vient du delta grec Δ.",
+      "script": "En écriture manuscrite, la minuscule д ressemble à un « g » latin.",
+      "confusions": ["Л"]
+    },
+    {
+      "upper": "Е", "lower": "е", "name": "е", "group": "fausses",
+      "sound": "« ié » en début de mot ou après une voyelle ; après une consonne, « é » (et la consonne devient « mouillée »)", "short": "ié",
+      "example": { "word": "нет", "fr": "non", "pron": "niét" },
+      "tip": "Ressemble à notre E, mais ne se dit jamais « eu » : c'est « ié », comme dans « niet » (нет, non).",
+      "confusions": ["Э", "Ё"]
+    },
+    {
+      "upper": "Ё", "lower": "ё", "name": "ё", "group": "nouvelles",
+      "sound": "« io » comme dans « yoga » — toujours accentué", "short": "io",
+      "example": { "word": "ёлка", "fr": "sapin (de Noël)", "pron": "IOL-ka" },
+      "tip": "Е avec deux points, comme dans Noël. Attention : dans les textes courants, les Russes omettent souvent les points et écrivent е.",
+      "confusions": ["Е", "О"]
+    },
+    {
+      "upper": "Ж", "lower": "ж", "name": "жэ", "group": "nouvelles",
+      "sound": "« j » comme dans « jour », un peu plus dur", "short": "j",
+      "example": { "word": "журна́л", "fr": "magazine", "pron": "jour-NAL" },
+      "tip": "Un insecte aux six pattes : pensez à жук (« jouk », scarabée), J comme Jouk.",
+      "confusions": ["Ш", "З"]
+    },
+    {
+      "upper": "З", "lower": "з", "name": "зэ", "group": "nouvelles",
+      "sound": "« z » comme dans « zéro »", "short": "z",
+      "example": { "word": "зо́нтик", "fr": "parapluie", "pron": "ZON-tik" },
+      "tip": "Ressemble au chiffre 3 : un Z tout arrondi.",
+      "confusions": ["С", "Э"]
+    },
+    {
+      "upper": "И", "lower": "и", "name": "и", "group": "nouvelles",
+      "sound": "« i » comme dans « ici » (et la consonne d'avant devient mouillée)", "short": "i",
+      "example": { "word": "кино́", "fr": "cinéma", "pron": "ki-NO" },
+      "tip": "Un N à l'envers… qui se lit « i ». Pas de piège sur le son.",
+      "script": "En manuscrit, и ressemble à un « u » latin.",
+      "confusions": ["Й", "Ы", "Н"]
+    },
+    {
+      "upper": "Й", "lower": "й", "name": "и кра́ткое", "group": "nouvelles",
+      "sound": "« ï » bref, comme le « y » de « yoga » ou le « il » de « travail »", "short": "ï",
+      "example": { "word": "мой", "fr": "mon", "pron": "moï" },
+      "tip": "Un И avec un petit chapeau : « i bref ». Il fait des diphtongues : ай = « aï », ой = « oï ».",
+      "confusions": ["И"]
+    },
+    {
+      "upper": "К", "lower": "к", "name": "ка", "group": "amies",
+      "sound": "« k » comme dans « kilo »", "short": "k",
+      "example": { "word": "кот", "fr": "chat", "pron": "kot" },
+      "tip": "Identique à notre K.",
+      "confusions": ["Х"]
+    },
+    {
+      "upper": "Л", "lower": "л", "name": "эль", "group": "nouvelles",
+      "sound": "« l », plus sombre qu'en français (langue en arrière)", "short": "l",
+      "example": { "word": "ла́мпа", "fr": "lampe", "pron": "LAM-pa" },
+      "tip": "Un toit pointu, comme le lambda grec Λ : L comme Lambda.",
+      "confusions": ["Д", "П"]
+    },
+    {
+      "upper": "М", "lower": "м", "name": "эм", "group": "amies",
+      "sound": "« m » comme dans « mer »", "short": "m",
+      "example": { "word": "мо́ре", "fr": "mer", "pron": "MO-rié" },
+      "tip": "Identique à notre M. La minuscule м garde la forme d'un petit M majuscule.",
+      "confusions": ["Н"]
+    },
+    {
+      "upper": "Н", "lower": "н", "name": "эн", "group": "fausses",
+      "sound": "« n » comme dans « nez »", "short": "n",
+      "example": { "word": "нос", "fr": "nez", "pron": "nos" },
+      "tip": "Piège ! Ça ressemble à un H, mais c'est un N : « Н comme Нет (non) ».",
+      "confusions": ["П", "И"]
+    },
+    {
+      "upper": "О", "lower": "о", "name": "о", "group": "amies",
+      "sound": "« o » quand il est accentué ; sinon il se dit plutôt « a »", "short": "o",
+      "example": { "word": "окно́", "fr": "fenêtre", "pron": "ak-NO" },
+      "tip": "Identique à notre O… mais non accentué, il se prononce « a » : окно́ = « akno ». C'est ce qui donne sa musique au russe.",
+      "confusions": ["А", "Ё"]
+    },
+    {
+      "upper": "П", "lower": "п", "name": "пэ", "group": "nouvelles",
+      "sound": "« p » comme dans « papa »", "short": "p",
+      "example": { "word": "па́па", "fr": "papa", "pron": "PA-pa" },
+      "tip": "Une porte, comme le pi grec Π : P comme Porte.",
+      "script": "En manuscrit, la minuscule п ressemble à un « n » latin.",
+      "confusions": ["Н", "Р", "Л"]
+    },
+    {
+      "upper": "Р", "lower": "р", "name": "эр", "group": "fausses",
+      "sound": "« r » roulé, comme en espagnol ou en italien", "short": "r",
+      "example": { "word": "ро́за", "fr": "rose", "pron": "RO-za" },
+      "tip": "Piège ! Ça ressemble à un P, mais c'est un R roulé : Р comme Россия (Russie).",
+      "confusions": ["П"]
+    },
+    {
+      "upper": "С", "lower": "с", "name": "эс", "group": "fausses",
+      "sound": "« s » comme dans « soleil » — toujours « s », jamais « k » ni « z »", "short": "s",
+      "example": { "word": "сок", "fr": "jus", "pron": "sok" },
+      "tip": "Piège ! Ça ressemble à un C, mais c'est toujours un S, comme dans « Cinéma ».",
+      "confusions": ["З", "Э"]
+    },
+    {
+      "upper": "Т", "lower": "т", "name": "тэ", "group": "amies",
+      "sound": "« t » comme dans « tarte »", "short": "t",
+      "example": { "word": "торт", "fr": "gâteau", "pron": "tort" },
+      "tip": "Identique à notre T.",
+      "script": "Attention : en manuscrit, la minuscule т ressemble à un « m » latin !",
+      "confusions": ["Г", "П"]
+    },
+    {
+      "upper": "У", "lower": "у", "name": "у", "group": "fausses",
+      "sound": "« ou » comme dans « loup »", "short": "ou",
+      "example": { "word": "у́тро", "fr": "matin", "pron": "OU-tra" },
+      "tip": "Piège ! Ça ressemble à un Y, mais ça se dit « ou ». Pensez à « Y a OU ? ».",
+      "confusions": ["Ю", "Ч"]
+    },
+    {
+      "upper": "Ф", "lower": "ф", "name": "эф", "group": "nouvelles",
+      "sound": "« f » comme dans « photo »", "short": "f",
+      "example": { "word": "фо́то", "fr": "photo", "pron": "FO-ta" },
+      "tip": "Un rond traversé par un trait, comme le phi grec Φ : F comme Photo.",
+      "confusions": ["В"]
+    },
+    {
+      "upper": "Х", "lower": "х", "name": "ха", "group": "fausses",
+      "sound": "« kh » : un « r » raclé au fond de la gorge, comme la jota espagnole ou le « ch » de « Bach »", "short": "kh",
+      "example": { "word": "хлеб", "fr": "pain", "pron": "khliép" },
+      "tip": "Piège ! Ça ressemble à un X, mais c'est un souffle rauque : Х comme Хорошо́ (bien).",
+      "confusions": ["К", "Ж"]
+    },
+    {
+      "upper": "Ц", "lower": "ц", "name": "цэ", "group": "nouvelles",
+      "sound": "« ts » comme dans « tsar » ou « tsé-tsé »", "short": "ts",
+      "example": { "word": "центр", "fr": "centre", "pron": "tsèntr" },
+      "tip": "Un П à l'envers avec une petite queue : « ts » comme dans царь (tsar).",
+      "confusions": ["Ч", "Щ"]
+    },
+    {
+      "upper": "Ч", "lower": "ч", "name": "че", "group": "nouvelles",
+      "sound": "« tch » comme dans « tchèque », toujours doux", "short": "tch",
+      "example": { "word": "чай", "fr": "thé", "pron": "tchaï" },
+      "tip": "Ressemble au chiffre 4 : « tch » comme Tchekhov (Че́хов).",
+      "confusions": ["Ц", "Щ", "У"]
+    },
+    {
+      "upper": "Ш", "lower": "ш", "name": "ша", "group": "nouvelles",
+      "sound": "« ch » comme dans « chat », toujours dur", "short": "ch",
+      "example": { "word": "шко́ла", "fr": "école", "pron": "CHKO-la" },
+      "tip": "Un peigne à trois dents : le bruit « chhh » du peigne dans les cheveux.",
+      "confusions": ["Щ", "Ж"]
+    },
+    {
+      "upper": "Щ", "lower": "щ", "name": "ща", "group": "nouvelles",
+      "sound": "« ch » long et doux, langue contre le palais (« chch »)", "short": "chtch",
+      "example": { "word": "борщ", "fr": "bortsch (soupe)", "pron": "borchtch" },
+      "tip": "Un Ш avec une petite queue : un « ch » plus long et plus doux. Les Français l'écrivent souvent « chtch ».",
+      "confusions": ["Ш", "Ц", "Ч"]
+    },
+    {
+      "upper": "Ъ", "lower": "ъ", "name": "твёрдый знак", "group": "nouvelles",
+      "sound": "aucun son : « signe dur », il sépare la consonne de la voyelle qui suit", "short": "(dur)",
+      "example": { "word": "подъе́зд", "fr": "entrée d'immeuble", "pron": "pad-IÈST" },
+      "tip": "Très rare. Il marque une petite pause : подъе́зд = « pad | iest ».",
+      "confusions": ["Ь"]
+    },
+    {
+      "upper": "Ы", "lower": "ы", "name": "ы", "group": "nouvelles",
+      "sound": "un « i » dit avec la langue tirée en arrière, entre « i » et « ou »", "short": "y",
+      "example": { "word": "сыр", "fr": "fromage", "pron": "syr" },
+      "tip": "Un Ь collé à un I. Pour le dire : souriez comme pour « i », mais reculez la langue, comme un léger dégoût.",
+      "confusions": ["И", "Ь"]
+    },
+    {
+      "upper": "Ь", "lower": "ь", "name": "мя́гкий знак", "group": "nouvelles",
+      "sound": "aucun son : « signe mou », il rend la consonne précédente mouillée (douce)", "short": "(mou)",
+      "example": { "word": "день", "fr": "jour", "pron": "dièn'" },
+      "tip": "Il ne se prononce pas, il « adoucit » : comme la différence entre « n » et « gn » dans « agneau ».",
+      "confusions": ["Ъ", "Ы", "Б"]
+    },
+    {
+      "upper": "Э", "lower": "э", "name": "э", "group": "nouvelles",
+      "sound": "« è » comme dans « fête », sans le « i » du Е", "short": "è",
+      "example": { "word": "э́то", "fr": "c'est, ceci", "pron": "È-ta" },
+      "tip": "Un E retourné, qui se dit « è » tout simple.",
+      "confusions": ["Е", "З", "С"]
+    },
+    {
+      "upper": "Ю", "lower": "ю", "name": "ю", "group": "nouvelles",
+      "sound": "« iou » comme dans « you »", "short": "iou",
+      "example": { "word": "ю́мор", "fr": "humour", "pron": "IOU-mar" },
+      "tip": "Un I collé à un O : « i » + « ou » = « iou ».",
+      "confusions": ["У", "Я"]
+    },
+    {
+      "upper": "Я", "lower": "я", "name": "я", "group": "nouvelles",
+      "sound": "« ia » comme dans « yak »", "short": "ia",
+      "example": { "word": "я́блоко", "fr": "pomme", "pron": "IA-bla-ka" },
+      "tip": "Un R à l'envers qui se dit « ia ». Tout seul, я veut dire « je » !",
+      "confusions": ["А", "Ю"]
+    }
+  ]
+}

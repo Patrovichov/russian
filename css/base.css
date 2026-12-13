@@ -1,0 +1,165 @@
+/* =========================================================
+   Base : variables de thème (clair / sombre), typographie, mise en page.
+   ========================================================= */
+
+/* Police manuscrite cyrillique (Marck Script, licence SIL OFL, voir fonts/LICENSE.txt) */
+@font-face {
+  font-family: 'Marck Script';
+  src: url('../fonts/marck-script-cyrillic.woff2') format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Marck Script';
+  src: url('../fonts/marck-script-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF;
+  font-display: swap;
+}
+
+:root {
+  --bg: #f6f7fb;
+  --surface: #ffffff;
+  --surface-2: #eef1f7;
+  --text: #1d2433;
+  --muted: #5b6577;
+  --border: #d9dee8;
+  --primary: #1f4e8c;
+  --primary-contrast: #ffffff;
+  --accent: #c8102e; /* rouge, pour l'accent tonique et les touches de couleur */
+  --ok: #1e7d43;
+  --ok-bg: #e3f5ea;
+  --ko: #b42318;
+  --ko-bg: #fde8e6;
+  --warn-bg: #fff4d6;
+  --warn-text: #6b4e00;
+  --g1: #1e7d43; /* lettres amies */
+  --g2: #b25e00; /* fausses amies */
+  --g3: #5b3cc4; /* nouvelles */
+  --radius: 14px;
+  --shadow: 0 1px 2px rgb(0 0 0 / .06), 0 4px 14px rgb(0 0 0 / .05);
+  --font: system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', Arial, sans-serif;
+  --font-ru: 'Segoe UI', Roboto, 'Noto Sans', 'PT Sans', Arial, sans-serif;
+  --font-script: 'Marck Script', cursive;
+  color-scheme: light;
+}
+
+/* Thème sombre : soit choisi explicitement, soit selon le système (mode « auto »). */
+:root[data-theme='dark'] {
+  --bg: #11151c;
+  --surface: #1a2029;
+  --surface-2: #232b36;
+  --text: #e7ebf2;
+  --muted: #9aa5b5;
+  --border: #323c4a;
+  --primary: #7fb0ff;
+  --primary-contrast: #0c1a2e;
+  --accent: #ff6b7d;
+  --ok: #5fd08d;
+  --ok-bg: #173826;
+  --ko: #ff8a80;
+  --ko-bg: #3e1b1b;
+  --warn-bg: #3a3011;
+  --warn-text: #f5d77a;
+  --g1: #5fd08d;
+  --g2: #ffb35c;
+  --g3: #b4a1ff;
+  --shadow: 0 1px 2px rgb(0 0 0 / .4);
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --bg: #11151c;
+    --surface: #1a2029;
+    --surface-2: #232b36;
+    --text: #e7ebf2;
+    --muted: #9aa5b5;
+    --border: #323c4a;
+    --primary: #7fb0ff;
+    --primary-contrast: #0c1a2e;
+    --accent: #ff6b7d;
+    --ok: #5fd08d;
+    --ok-bg: #173826;
+    --ko: #ff8a80;
+    --ko-bg: #3e1b1b;
+    --warn-bg: #3a3011;
+    --warn-text: #f5d77a;
+    --g1: #5fd08d;
+    --g2: #ffb35c;
+    --g3: #b4a1ff;
+    --shadow: 0 1px 2px rgb(0 0 0 / .4);
+    color-scheme: dark;
+  }
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 17px;
+  line-height: 1.5;
+  /* place pour la barre de navigation du bas sur mobile */
+  padding-bottom: calc(72px + env(safe-area-inset-bottom));
+}
+@media (min-width: 760px) { body { padding-bottom: 0; } }
+
+h1, h2, h3 { line-height: 1.2; margin: 0 0 .5em; }
+h1 { font-size: 1.6rem; }
+h2 { font-size: 1.25rem; margin-top: 1.4em; }
+h3 { font-size: 1.05rem; }
+p { margin: 0 0 .8em; }
+a { color: var(--primary); }
+button, input, select, textarea { font: inherit; color: inherit; }
+[hidden] { display: none !important; }
+
+/* Texte russe : police lisible, accent tonique bien visible. */
+.ru { font-family: var(--font-ru); }
+.script { font-family: var(--font-script); }
+.muted { color: var(--muted); }
+.small { font-size: .88rem; }
+
+.skip-link { position: absolute; left: -999px; }
+.skip-link:focus { left: 8px; top: 8px; z-index: 100; background: var(--surface); padding: 8px; }
+
+/* ---------- En-tête et navigation ---------- */
+.topbar {
+  position: sticky; top: 0; z-index: 20;
+  display: flex; align-items: center; gap: 12px;
+  padding: 8px 16px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+.brand { display: flex; align-items: center; gap: 8px; text-decoration: none; color: var(--text); font-weight: 700; }
+.brand-logo {
+  display: grid; place-items: center; width: 34px; height: 34px; border-radius: 9px;
+  background: var(--primary); color: var(--primary-contrast); font-family: Georgia, serif; font-size: 1.3rem;
+}
+.theme-toggle { margin-left: auto; }
+
+/* Mobile : navigation en barre fixe en bas de l'écran. */
+.mainnav {
+  position: fixed; bottom: 0; left: 0; right: 0; z-index: 20;
+  display: flex; justify-content: space-around;
+  background: var(--surface); border-top: 1px solid var(--border);
+  padding: 4px 2px calc(4px + env(safe-area-inset-bottom));
+}
+.mainnav a {
+  display: flex; flex-direction: column; align-items: center; gap: 1px;
+  padding: 6px 8px; border-radius: 10px; text-decoration: none;
+  color: var(--muted); font-size: 1.25rem; min-width: 56px;
+}
+.mainnav a span { font-size: .7rem; }
+.mainnav a.active { color: var(--primary); background: var(--surface-2); }
+
+@media (min-width: 760px) {
+  .mainnav { position: static; border: 0; padding: 0; gap: 4px; justify-content: flex-start; }
+  .mainnav a { flex-direction: row; gap: 6px; font-size: 1rem; min-width: 0; padding: 8px 12px; }
+  .mainnav a span { font-size: .95rem; }
+}
+@media (max-width: 420px) { .brand-name { display: none; } }
+
+/* ---------- Contenu ---------- */
+.view { max-width: 980px; margin: 0 auto; padding: 18px 16px 40px; outline: none; }
+.loading { color: var(--muted); }
